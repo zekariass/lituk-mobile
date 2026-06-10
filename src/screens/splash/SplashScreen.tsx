@@ -48,16 +48,6 @@ export function SplashScreen({ onReady }: SplashScreenProps) {
           resizeMode="contain"
         />
 
-        {/* App Name */}
-        {/* <View className="mt-4 flex-row">
-          <Text className="text-3xl font-extrabold text-emerald-400">
-            HABESHA{" "}
-          </Text>
-          <Text className="text-3xl font-extrabold text-emerald-400">
-            DRIVE
-          </Text>
-        </View> */}
-
         {/* Tagline */}
         <Text className="mt-2 text-center text-base text-gray-400">
           Practice. Learn. Pass.

@@ -47,7 +47,7 @@ export function InfoScreen() {
   }, []);
 
   const handleEmail = useCallback(() => {
-    Linking.openURL("mailto:info@habeshadrive.com");
+    Linking.openURL("mailto:info@lifeintheuktestpractice.uk");
   }, []);
 
   const handlePhone = useCallback(() => {
@@ -55,11 +55,11 @@ export function InfoScreen() {
   }, []);
 
   const handleTerms = useCallback(() => {
-    Linking.openURL("https://www.habeshadrive.com/terms");
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/terms");
   }, []);
 
   const handlePrivacy = useCallback(() => {
-    Linking.openURL("https://www.habeshadrive.com/privacy");
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/privacy");
   }, []);
 
   return (

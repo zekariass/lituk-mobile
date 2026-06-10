@@ -46,7 +46,7 @@
       [
         "@sentry/react-native/expo",
         {
-          "organization": "habesha-drive",
+          "organization": "life-in-the-uk-test-practice",
           "project": "react-native"
         }
       ]

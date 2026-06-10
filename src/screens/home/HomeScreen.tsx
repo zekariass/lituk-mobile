@@ -648,21 +648,21 @@ export function HomeScreen() {
           <QuickAction
             icon="👑"
             title="Go premium"
-            subtitle="Unlock full access and extra study tools"
+            subtitle="Unlock full access"
             onPress={openPricing}
           />
 
           <QuickAction
             icon="⚙️"
             title="Settings"
-            subtitle="Manage language, app preferences, and account options"
+            subtitle="Manage app preferences, subscriptions and purchases"
             onPress={openSettings}
           />
 
           <QuickAction
             icon="ℹ️"
-            title="Test information"
-            subtitle="Learn about the Life in the UK test format"
+            title="Information"
+            subtitle="FAQs, terms, privacy, ACKs, and contact"
             onPress={openInfo}
           />
 

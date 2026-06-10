@@ -64,7 +64,7 @@ export function TermsAndConditionsScreen() {
         {/* 1 */}
         <SectionHeading>1. Introduction</SectionHeading>
         <Paragraph>
-          {"Welcome to HabeshaDrive (\"we,\" \"our,\" or \"us\"). These Terms and Conditions (\"Terms\") govern your access to and use of the HabeshaDrive website, mobile application, and all related services (collectively, the \"Service\"). HabeshaDrive is a driving theory test preparation platform designed to help learner drivers study for the UK driving theory test."}
+          {"Welcome to Life In The Uk Test Practice (\"we,\" \"our,\" or \"us\"). These Terms and Conditions (\"Terms\") govern your access to and use of the Life In The Uk Test Practice website, mobile application, and all related services (collectively, the \"Service\"). Life In The Uk Test Practice is a driving theory test preparation platform designed to help learner drivers study for the UK driving theory test."}
         </Paragraph>
         <Paragraph>
           By accessing or using the Service, you agree to be bound by these Terms. If you do not agree with any part of these Terms, you must not use the Service.
@@ -104,7 +104,7 @@ export function TermsAndConditionsScreen() {
         {/* 4 */}
         <SectionHeading>4. Description of the Service</SectionHeading>
         <Paragraph>
-          HabeshaDrive provides an online driving theory test preparation platform that includes:
+          Life In The Uk Test Practice provides an online driving theory test preparation platform that includes:
         </Paragraph>
         <BulletItem>Practice Questions: A comprehensive bank of theory test questions organised by category and topic</BulletItem>
         <BulletItem>Mock Tests: Simulated driving theory tests that mirror the format and timing of the real exam</BulletItem>
@@ -126,7 +126,7 @@ export function TermsAndConditionsScreen() {
 
         <SubHeading>5.2 Payment Processing</SubHeading>
         <Paragraph>
-          {"On mobile devices, all payments are processed securely through the Apple App Store or Google Play Store, depending on your device. By subscribing, you agree to the respective store's terms of service in addition to these Terms. On the HabeshaDrive website, payments are processed through Stripe. We do not store your payment card details on our servers."}
+          {"On mobile devices, all payments are processed securely through the Apple App Store or Google Play Store, depending on your device. By subscribing, you agree to the respective store's terms of service in addition to these Terms. On the Life In The Uk Test Practice website, payments are processed through Stripe. We do not store your payment card details on our servers."}
         </Paragraph>
 
         <SubHeading>5.3 Billing</SubHeading>
@@ -137,7 +137,7 @@ export function TermsAndConditionsScreen() {
         <SubHeading>5.4 Refunds</SubHeading>
         <Paragraph>
           {"Refund requests for in-app purchases are handled by the Apple App Store or Google Play Store in accordance with their respective refund policies. If you need further assistance, please contact us at "}
-          <LinkText href="mailto:support@habeshadrive.com">support@habeshadrive.com</LinkText>
+          <LinkText href="mailto:support@lifeinthetuktestpractice.uk">support@lifeinthetuktestpractice.uk</LinkText>
           .
         </Paragraph>
 
@@ -158,7 +158,7 @@ export function TermsAndConditionsScreen() {
 
         <SubHeading>7.1 Our Content</SubHeading>
         <Paragraph>
-          All content on the Service, including but not limited to text, graphics, logos, icons, images, audio, software, and the overall design and layout, is the property of HabeshaDrive or its licensors and is protected by copyright, trademark, and other intellectual property laws.
+          All content on the Service, including but not limited to text, graphics, logos, icons, images, audio, software, and the overall design and layout, is the property of Life In The Uk Test Practice or its licensors and is protected by copyright, trademark, and other intellectual property laws.
         </Paragraph>
 
         <SubHeading>7.2 Crown Copyright Material</SubHeading>
@@ -181,7 +181,7 @@ export function TermsAndConditionsScreen() {
 
         <SubHeading>8.2 No Guarantee of Exam Success</SubHeading>
         <Paragraph>
-          HabeshaDrive is a study aid and preparation tool. We do not guarantee that using the Service will result in you passing the official UK driving theory test or any other examination. Your success depends on your individual effort, preparation, and performance.
+          Life In The Uk Test Practice is a study aid and preparation tool. We do not guarantee that using the Service will result in you passing the official UK driving theory test or any other examination. Your success depends on your individual effort, preparation, and performance.
         </Paragraph>
 
         <SubHeading>8.3 Accuracy of Content</SubHeading>
@@ -197,7 +197,7 @@ export function TermsAndConditionsScreen() {
         {/* 9 */}
         <SectionHeading>9. Limitation of Liability</SectionHeading>
         <Paragraph>
-          To the maximum extent permitted by applicable law, HabeshaDrive and its directors, employees, partners, and affiliates shall not be liable for:
+          To the maximum extent permitted by applicable law, Life In The Uk Test Practice and its directors, employees, partners, and affiliates shall not be liable for:
         </Paragraph>
         <BulletItem>Any indirect, incidental, special, consequential, or punitive damages</BulletItem>
         <BulletItem>Any loss of profits, data, use, goodwill, or other intangible losses</BulletItem>
@@ -265,7 +265,7 @@ export function TermsAndConditionsScreen() {
         {/* 15 */}
         <SectionHeading>15. Indemnification</SectionHeading>
         <Paragraph>
-          You agree to indemnify, defend, and hold harmless HabeshaDrive, its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of or in any way connected with your access to or use of the Service, your violation of these Terms, or your infringement of any intellectual property or other rights of any third party.
+          You agree to indemnify, defend, and hold harmless Life In The Uk Test Practice, its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of or in any way connected with your access to or use of the Service, your violation of these Terms, or your infringement of any intellectual property or other rights of any third party.
         </Paragraph>
 
         {/* 16 */}
@@ -277,7 +277,7 @@ export function TermsAndConditionsScreen() {
         {/* 17 */}
         <SectionHeading>17. Entire Agreement</SectionHeading>
         <Paragraph>
-          These Terms, together with the Privacy Policy and any other legal notices published by us on the Service, constitute the entire agreement between you and HabeshaDrive regarding your use of the Service.
+          These Terms, together with the Privacy Policy and any other legal notices published by us on the Service, constitute the entire agreement between you and Life In The Uk Test Practice regarding your use of the Service.
         </Paragraph>
 
         {/* 18 */}
@@ -287,12 +287,12 @@ export function TermsAndConditionsScreen() {
         </Paragraph>
         <Paragraph>
           {"Email: "}
-          <LinkText href="mailto:support@habeshadrive.com">support@habeshadrive.com</LinkText>
+          <LinkText href="mailto:support@lifeinthetuktestpractice.uk">support@lifeinthetuktestpractice.uk</LinkText>
         </Paragraph>
 
         <View className="mt-4 mb-2 rounded-xl bg-gray-100 dark:bg-slate-800 p-4">
           <Text className="text-center text-sm text-gray-600 dark:text-gray-400">
-            By using HabeshaDrive, you acknowledge that you have read and understood these Terms and Conditions.
+            By using Life In The Uk Test Practice, you acknowledge that you have read and understood these Terms and Conditions.
           </Text>
         </View>
       </ScrollView>

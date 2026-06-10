@@ -112,8 +112,8 @@ A guest user is treated as a fully functional user on the backend and can access
 
 ## 7. Links
 
-- **Terms of Use:** https://www.habeshadrive.com/terms
-- **Privacy Policy:** https://www.habeshadrive.com/privacy
+- **Terms of Use:** https://www.lifeintheuktestpractice.uk/terms
+- **Privacy Policy:** https://www.lifeintheuktestpractice.uk/privacy
 
 ---
 

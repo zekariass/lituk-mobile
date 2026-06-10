@@ -29,7 +29,7 @@
     "help": "Help"
   },
   "splash": {
-    "tagline": "Drive with Purpose."
+    "tagline": "Practice Learn Pass"
   },
   "jurisdiction": {
     "title": "Select Your Jurisdiction",
@@ -439,7 +439,7 @@
     "privacyPolicy": "Privacy Policy",
     "accountDeletion": "Account Deletion",
     "acknowledgements": "Acknowledgements",
-    "acknowledgementsIntro": "HabeshaDrive uses Crown copyright material with permission. The following acknowledgements apply:",
+    "acknowledgementsIntro": "Life In The UK Test Practice uses Crown copyright material with permission. The following acknowledgements apply:",
     "termsPlaceholder": "Terms and Conditions content will be added here.",
     "privacyPlaceholder": "Privacy Policy content will be added here.",
     "faqTitle": "Frequently Asked Questions",
@@ -453,10 +453,10 @@
       "q4": "Can I use the app offline?",
       "a4": "Some features require an internet connection. However, once content is loaded it may be available for a limited time offline.",
       "q5": "How do I contact support?",
-      "a5": "You can reach us via email at support@habeshadrive.com. See the contact section below for details."
+      "a5": "You can reach us via email at support@lifeintheuktestpractice.uk. See the contact section below for details."
     },
     "companyTitle": "About Us",
-    "companyTagline": "Drive with Purpose. Navigate with Pride.",
+    "companyTagline": "Practice Learn Pass.",
     "address": "Address",
     "addressValue": "Leeds, United Kingdom",
     "phone": "Phone",

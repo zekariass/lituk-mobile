@@ -11,11 +11,11 @@ export function LegalAgreementText() {
   const { t } = useTranslation();
 
   const handleTerms = () => {
-    Linking.openURL("https://www.habeshadrive.com/terms");
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/terms");
   };
 
   const handlePrivacy = () => {
-    Linking.openURL("https://www.habeshadrive.com/privacy");
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/privacy");
   };
 
   return (

@@ -166,7 +166,7 @@ export function PrivacyPolicyScreen() {
         </Paragraph>
         <Paragraph>
           {"If you encounter an error, or if you do not have access to the mobile app or website to delete your account, please contact us at "}
-          <LinkText href="mailto:support@habeshadrive.com">support@habeshadrive.com</LinkText>
+          <LinkText href="mailto:support@lifeintheuktestpractice.uk">support@lifeintheuktestpractice.uk</LinkText>
           .
         </Paragraph>
         <Paragraph>
@@ -174,7 +174,7 @@ export function PrivacyPolicyScreen() {
         </Paragraph>
         <Paragraph>
           {"Account Deletion Instructions: "}
-          <LinkText href="https://www.habeshadrive.com/account-deletion">https://www.habeshadrive.com/account-deletion</LinkText>
+          <LinkText href="https://www.li/account-deletion">https://www.li/account-deletion</LinkText>
         </Paragraph>
 
         {/* 10 */}
@@ -202,7 +202,7 @@ export function PrivacyPolicyScreen() {
         <BulletItem>Withdraw Consent: Withdraw your consent at any time where we rely on consent</BulletItem>
         <Paragraph>
           {"To exercise these rights, please contact us at "}
-          <LinkText href="mailto:support@habeshadrive.com">support@habeshadrive.com</LinkText>
+          <LinkText href="mailto:support@lifeintheuktestpractice.uk">support@lifeintheuktestpractice.uk</LinkText>
           . We will respond to your request within 30 days.
         </Paragraph>
 
@@ -282,15 +282,15 @@ export function PrivacyPolicyScreen() {
         </Paragraph>
         <Paragraph>
           {"Support: "}
-          <LinkText href="mailto:support@habeshadrive.com">support@habeshadrive.com</LinkText>
+          <LinkText href="mailto:support@lifeintheuktestpractice.uk">support@lifeintheuktestpractice.uk</LinkText>
         </Paragraph>
         <Paragraph>
           {"Public Privacy Policy URL: "}
-          <LinkText href="https://www.habeshadrive.com/privacy">https://www.habeshadrive.com/privacy</LinkText>
+          <LinkText href="https://www.li/privacy">https://www.li/privacy</LinkText>
         </Paragraph>
         <Paragraph>
           {"Account Deletion Instructions: "}
-          <LinkText href="https://www.habeshadrive.com/account-deletion">https://www.habeshadrive.com/account-deletion</LinkText>
+          <LinkText href="https://www.li/account-deletion">https://www.li/account-deletion</LinkText>
         </Paragraph>
 
         {/* 20 */}

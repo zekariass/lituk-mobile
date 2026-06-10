@@ -16,7 +16,7 @@ import { brandColors } from "@/config";
 
 const APP_NAME = "Life In The UK Test Practice";
 const IOS_STORE_URL = "https://apps.apple.com/app/id6770119178";
-const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.habeshadrive.app";
+const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=uk.lifeintheuktestpractice.app";
 const APP_STORE_URL = Platform.OS === "ios" ? IOS_STORE_URL : ANDROID_STORE_URL;
 
 export type BottomTabParamList = {

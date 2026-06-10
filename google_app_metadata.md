@@ -46,6 +46,6 @@ Life In The UK Test Practice is built for clarity, speed, and accessibility, hel
 
 Download Life In The UK Test Practice today and start preparing for your driving license exam.
 
-Terms of Use: https://habeshadrive.com/terms
-Privacy Policy: https://habeshadrive.com/privacy
+Terms of Use: https://lifeintheuktestpractice.uk/terms
+Privacy Policy: https://lifeintheuktestpractice.uk/privacy
 ```

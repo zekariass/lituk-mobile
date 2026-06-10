@@ -293,11 +293,11 @@ export function PaywallScreen() {
 
   // ── Legal links ─────────────────────────────────────────────────────
   const handleTerms = useCallback(() => {
-    Linking.openURL("https://www.habeshadrive.com/terms");
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/terms");
   }, []);
 
   const handlePrivacy = useCallback(() => {
-    Linking.openURL("https://www.habeshadrive.com/privacy");
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/privacy");
   }, []);
 
   // ── Render helpers ─────────────────────────────────────────────────

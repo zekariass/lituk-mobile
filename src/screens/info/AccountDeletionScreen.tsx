@@ -68,8 +68,8 @@ export function AccountDeletionScreen() {
           app or website to delete your account, please contact us at:
         </Paragraph>
         <Paragraph>
-          <LinkText href="mailto:support@habeshadrive.com">
-            support@habeshadrive.com
+          <LinkText href="mailto:support@lifeintheuktestpractice.uk">
+            support@lifeintheuktestpractice.uk
           </LinkText>
         </Paragraph>
         <Paragraph>
