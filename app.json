@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Life in the UK Test Practice",
+    "slug": "life-in-the-uk-test-practice",
+    "scheme": "lifeintheuktestpractice",
+    "version": "1.0.8",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./icon-1024.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "bundleIdentifier": "com.lifeintheuktestpractice.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.lifeintheuktestpractice.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-video",
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.1059817063826-c4vms2k27bl3vipjbsl4k7bd22gite4e"
+        }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "habesha-drive",
+          "project": "react-native"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9c94f963-9573-46b4-85ec-3e3711888a22"
+      }
+    }
+  }
+}

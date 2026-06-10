@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Responsive font scaling for iPad / tablet screens ──────────────── */
+@layer base {
+  .font-scale {
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --text-3xl: 30px;
+    --text-4xl: 36px;
+  }
+
+  @media (min-width: 768px) {
+    .font-scale {
+      --text-xs: 16px;
+      --text-sm: 18px;
+      --text-base: 21px;
+      --text-lg: 23px;
+      --text-xl: 26px;
+      --text-2xl: 31px;
+      --text-3xl: 39px;
+      --text-4xl: 47px;
+    }
+  }
+}
