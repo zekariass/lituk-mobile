@@ -2,6 +2,7 @@
   "common": {
     "appName": "Life In The UK Test Practice",
     "loading": "Loading...",
+    "success": "Success",
     "error": "Something went wrong",
     "retry": "Retry",
     "noInternet": "No Internet Connection",
@@ -14,7 +15,11 @@
     "networkErrorMessage": "Unable to reach the server. Please check your internet connection and try again.",
     "genericErrorTitle": "Something Went Wrong",
     "genericErrorMessage": "An unexpected error occurred. Please try again later.",
-    "back": "Back"
+    "back": "Back",
+    "counter": "{{current}} / {{total}}",
+    "percentage": "{{value}}%",
+    "progressCount": "{{completed}} / {{total}}",
+    "notAvailable": "–"
   },
   "theme": {
     "light": "Light",
@@ -29,31 +34,50 @@
     "help": "Help"
   },
   "splash": {
-    "tagline": "Practice Learn Pass"
+    "tagline": "Practice. Learn. Pass."
   },
   "jurisdiction": {
     "title": "Select Your Jurisdiction",
-    "subtitle": "Choose the region for your driving exam rules.",
+    "subtitle": "Choose the region for your Life in the UK test.",
     "empty": "No regions available at the moment.",
     "fetchError": "Failed to load regions. Please try again."
   },
   "home": {
+    "heroLabel": "Life in the UK",
+    "heroTitle": "Prepare smarter for the Life in the UK Test",
+    "startPractice": "Start practice",
+    "practicePlan": "Today’s practice plan",
     "selectLanguage": "Select Language",
-    "licenceCategories": "License Categories",
-    "theoryPractice": "Theory Practice & Exam",
+    "licenceCategories": "Test Categories",
+    "theoryPractice": "Test Practice & Mock Exam",
     "questionBank": "Practice Questions",
+    "practiseByTopic": "Practise by topic",
+    "practiseByTopicSubtitle": "Study British values, history, government, and society",
     "mockTest": "Mock Test",
+    "takeMockTest": "Take a mock test",
+    "takeMockTestSubtitle": "Simulate the real Life in the UK test",
     "trafficSigns": "Traffic Signs",
     "flaggedQuestions": "Flagged Questions",
+    "goPremium": "Go premium",
+    "goPremiumSubtitle": "Unlock full access",
     "pricing": "Pricing",
     "profile": "Profile",
+    "reviewFlagged": "Review flagged questions",
+    "reviewFlaggedSubtitle": "Come back to questions you found difficult",
     "settings": "Settings",
+    "settingsSubtitle": "Manage app preferences, subscriptions and purchases",
     "helpCenter": "Help Center",
+    "helpCenterSubtitle": "Get support and answers to common questions",
     "info": "Info",
+    "informationSubtitle": "FAQs, terms, privacy, ACKs, and contact",
+    "studyGuide": "Study Guide",
+    "studyGuideSubtitle": "Read the official Life in the UK study guide",
     "languagesError": "Failed to load languages",
     "categoriesError": "Failed to load categories",
     "categoriesEmpty": "No categories available",
-    "loginForCategories": "Sign in to view license categories"
+    "loginForCategories": "Sign in to view test categories",
+    "rateUs": "Rate Us",
+    "rateUsSubtitle": "Enjoying the app? Leave a review"
   },
   "guest": {
     "preparingApp": "Preparing your app...",
@@ -197,13 +221,13 @@
     "remainingCount": "{{count}} remaining",
     "fetchError": "Failed to load categories",
     "emptyTitle": "No Categories",
-    "emptyMessage": "No categories available for this licence type.",
+    "emptyMessage": "No categories available for this test type.",
     "sessionError": "Failed to start revision session. Please try again.",
     "startingSession": "Starting revision session...",
     "missingJurisdictionTitle": "Missing Jurisdiction",
     "missingJurisdictionMessage": "Please select a jurisdiction to view categories.",
-    "missingLicenceCategoryTitle": "Missing Licence Category",
-    "missingLicenceCategoryMessage": "No licence category selected. Please go back and choose one.",
+    "missingLicenceCategoryTitle": "Missing Test Category",
+    "missingLicenceCategoryMessage": "No test category selected. Please go back and choose one.",
     "upgradeTitle": "Unlock Full Access",
     "upgradeMessage": "Subscribe to access all categories and unlock the full question bank.",
     "upgradeCta": "View Plans",
@@ -214,6 +238,8 @@
     "viewHistory": "View practice history"
   },
   "question": {
+    "practiceSession": "Practice session",
+    "currentQuestion": "Current question",
     "previous": "Previous",
     "prev": "Prev",
     "next": "Next",
@@ -225,6 +251,8 @@
     "flag": "Flag",
     "flagged": "Flagged",
     "noQuestions": "No questions available for this category.",
+    "noQuestionsTitle": "No questions available",
+    "loadingPractice": "Loading practice...",
     "failedToSubmit": "Failed to submit answer. Please try again.",
     "failedToComplete": "Failed to complete session. Please try again.",
     "failedToRestart": "Failed to restart session. Please try again."
@@ -259,7 +287,7 @@
       "title": "Mock Test",
       "subtitle": "Test your knowledge with exam conditions that are similar to the main exam. Make sure you have enough time before starting.",
       "loading": "Loading test configuration...",
-      "unavailable": "Mock test is not available for your current jurisdiction and licence category.",
+      "unavailable": "Mock test is not available for your current jurisdiction and test category.",
       "startButton": "START MOCK TEST",
       "historyButton": "VIEW TEST HISTORY",
       "totalQuestions": "Total Questions",
@@ -272,10 +300,14 @@
       "instruction3": "You need {{passMark}} correct answers ({{passPercentage}}%) to pass.",
       "instruction4": "You can navigate between questions freely.",
       "instruction5": "Your test will auto-submit when time expires.",
-      "categoryWarning": "Please select a licence category first.",
+      "categoryWarning": "Please select a test category first.",
       "subscriptionRequired": "An active subscription is required to access Mock Tests.",
       "upgradeNow": "Upgrade Now",
-      "freeTestsExhausted": "You've used all your free mock tests. Subscribe to continue practicing."
+      "freeTestsExhausted": "You've used all your free mock tests. Subscribe to continue practicing.",
+      "readyLabel": "Ready to start",
+      "freeAccessLabel": "Free access",
+      "premiumIncluded": "Mock tests included",
+      "freeTestsRemaining": "{{count}} free tests remaining"
     },
     "screen": {
       "title": "Mock Test",
@@ -350,7 +382,9 @@
       "retry": "Retry",
       "loading": "Loading...",
       "error": "Something went wrong",
-      "min": "min"
+      "min": "min",
+      "sec": "s",
+      "minShort": "m"
     }
   },
   "settings": {
@@ -368,7 +402,9 @@
       "push": "Push notifications",
       "reminders": "Reminders",
       "marketing": "Marketing"
-    }
+    },
+    "showOriginalAndTranslation": "Show original and translation",
+    "rateUs": "Rate Us"
   },
   "trafficSigns": {
     "categories": {
@@ -434,6 +470,8 @@
   "info": {
     "title": "Info",
     "subtitle": "About Life In The UK Test Practice",
+    "disclaimer": "Disclaimer",
+    "disclaimerText": "This app provides independently written practice questions based on the topics in the official {{bookTitle}} handbook.\n\nIt is not affiliated with, endorsed by, or approved by the UK Government, the Home Office, or the official Life in the UK Test service.",
     "legal": "Legal",
     "termsAndConditions": "Terms and Conditions",
     "privacyPolicy": "Privacy Policy",
@@ -445,18 +483,34 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": {
       "q1": "What is Life In The UK Test Practice?",
-      "a1": "Life In The UK Test Practice is a mobile app that helps you prepare for your driving theory exam with practice questions, mock tests, and traffic sign learning.",
+      "a1": "Life In The UK Test Practice is a mobile app that helps you prepare for the official Life in the UK Test with practice questions, mock tests, and revision material based on the handbook.",
       "q2": "How do I start a practice session?",
-      "a2": "From the home screen, tap Practice to choose a category and start answering questions at your own pace.",
+      "a2": "From the home screen, tap Start Practice to choose a topic category and begin answering questions at your own pace.",
       "q3": "What is a Mock Test?",
-      "a3": "A Mock Test simulates the main driving theory exam with a timer and pass mark, so you can test yourself under conditions to the main exam.",
+      "a3": "A Mock Test simulates the official Life in the UK Test with a timer and pass mark, so you can test yourself under exam-like conditions.",
       "q4": "Can I use the app offline?",
       "a4": "Some features require an internet connection. However, once content is loaded it may be available for a limited time offline.",
       "q5": "How do I contact support?",
       "a5": "You can reach us via email at support@lifeintheuktestpractice.uk. See the contact section below for details."
     },
+    "registeredUsers": "Registered Users",
+    "registeredUsersDescription": "Registered users can delete their {{appName}} account themselves from the Profile screen in the mobile app or from the Profile page on the website.",
+    "deleteAccountInstructions": "To delete your registered account:",
+    "deleteAccountStep1": "Open the {{appName}} mobile app or website.",
+    "deleteAccountStep2": "Go to the Profile screen or Profile page.",
+    "deleteAccountStep3": "Select the account deletion option.",
+    "deleteAccountStep4": "Confirm that you want to delete your account.",
+    "guestUsers": "Guest Users",
+    "guestUsersDescription": "Guest users are available only in the {{appName}} mobile app. There are no guest users on the {{appName}} website.",
+    "guestUsersResetDescription": "Guest users can reset their history data in the mobile app. When a guest user resets their history data, the existing guest history data is cleared and a new empty guest account is created automatically.",
+    "needHelp": "Need Help?",
+    "needHelpDescription": "If you encounter an error, or if you do not have access to the mobile app or website to delete your account, please contact us at:",
+    "contactUsFormPrefix": "You can also reach us using our ",
+    "contactUsFormSuffix": " form.",
+    "contactUs": "Contact Us",
+    "lastUpdated": "Last updated: {{date}}",
     "companyTitle": "About Us",
-    "companyTagline": "Practice Learn Pass.",
+    "companyTagline": "Practice. Learn. Pass.",
     "address": "Address",
     "addressValue": "Leeds, United Kingdom",
     "phone": "Phone",
@@ -466,6 +520,10 @@
   },
   "profile": {
     "title": "Profile",
+    "guestUser": "Guest User",
+    "userFallback": "User",
+    "addLanguagesError": "Failed to add languages",
+    "deleteLanguageError": "Failed to delete language",
     "identity": {
       "verified": "Verified",
       "memberSince": "Since {{date}}"
@@ -586,7 +644,7 @@
     }
   },
   "share": {
-    "message": "Check out {{appName}} — the best app to prepare for your driving theory exam!",
+    "message": "Check out {{appName}} — the best app to prepare for your Life in the UK test!",
     "dialogTitle": "Share {{appName}}"
   },
   "help": {
@@ -629,6 +687,13 @@
   "subscriptions": {
     "title": "Full Access",
     "loading": "Loading plans...",
+    "purchaseEllipsis": "Purchasing...",
+    "subscriptionFallback": "Subscription",
+    "planDurationLifetime": "Lifetime",
+    "planDurationDay": "Day",
+    "planDurationWeek": "Week",
+    "planDurationMonth": "Month",
+    "planDurationYear": "Year",
     "noOfferings": "No subscription plans are available at the moment.",
     "purchase": "Subscribe",
     "restore": "Restore Purchases",

@@ -854,7 +854,8 @@ import { useMockTestStore } from "@/store/mock-test";
 import { fetchMockTestQuestions } from "@/api/mock-test";
 import { submitMockTestAnswers } from "@/api/mock-test";
 
-import { sortAssets } from "@/utils/content-utils";
+import { sortAssets, getBilingualText } from "@/utils/content-utils";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { getAssetUrl } from "@/utils/asset-url";
 import { brandColors } from "@/config";
 
@@ -1109,6 +1110,7 @@ const optionCardStyles: Record<
 type OptionCardProps = {
   label: string;
   text: string;
+  secondaryText?: string;
   imageUri: string | null;
   state: OptionCardState;
   allOptionsHaveAssets: boolean;
@@ -1120,6 +1122,7 @@ type OptionCardProps = {
 function OptionCard({
   label,
   text,
+  secondaryText,
   imageUri,
   state,
   allOptionsHaveAssets,
@@ -1178,15 +1181,28 @@ function OptionCard({
             </View>
           )}
 
-          <Text
-            className={`text-base leading-6 ${styles.textClass}`}
-            style={{
-              textAlign: direction.textAlign,
-              writingDirection: direction.writingDirection,
-            }}
-          >
-            {text}
-          </Text>
+          <View style={{ flexDirection: "column" }}>
+            <Text
+              className={`text-base leading-6 ${styles.textClass}`}
+              style={{
+                textAlign: direction.textAlign,
+                writingDirection: direction.writingDirection,
+              }}
+            >
+              {text}
+            </Text>
+            {secondaryText && (
+              <Text
+                className={`mt-1 text-sm leading-5 italic opacity-75 ${styles.textClass}`}
+                style={{
+                  textAlign: direction.textAlign,
+                  writingDirection: direction.writingDirection,
+                }}
+              >
+                {secondaryText}
+              </Text>
+            )}
+          </View>
         </View>
 
         <View
@@ -1242,6 +1258,10 @@ export function MockTestScreen() {
 
   const hasSubmittedRef = useRef(false);
   const dotScrollRef = useRef<FlatList>(null);
+
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
 
   const currentQuestion =
     testState?.questions?.[testState.currentQuestionIndex] ?? null;
@@ -1548,6 +1568,14 @@ export function MockTestScreen() {
     (option) => option.asset?.url,
   );
 
+  const translatedQuestionText = getQuestionText(currentQuestion, selectedLanguageCode);
+  const { primary: questionPrimary, secondary: questionSecondary } = getBilingualText(
+    currentQuestion.questionText ?? "",
+    translatedQuestionText,
+    selectedLanguageCode,
+    showOriginalAndTranslation,
+  );
+
   if (submitting) {
     return (
       <AppScreen edges={["top", "left", "right"]}>
@@ -1826,8 +1854,19 @@ export function MockTestScreen() {
                 writingDirection: direction.writingDirection,
               }}
             >
-              {getQuestionText(currentQuestion, selectedLanguageCode)}
+              {questionPrimary}
             </Text>
+            {questionSecondary && (
+              <Text
+                className="mt-1 text-sm italic leading-6 text-gray-500 dark:text-gray-400"
+                style={{
+                  textAlign: direction.textAlign,
+                  writingDirection: direction.writingDirection,
+                }}
+              >
+                {questionSecondary}
+              </Text>
+            )}
           </View>
 
           <View
@@ -1855,11 +1894,20 @@ export function MockTestScreen() {
                   ? getAssetUrl(option.asset.url)
                   : null;
 
+                const translatedOptionText = getOptionText(option, selectedLanguageCode);
+                const { primary: optionPrimary, secondary: optionSecondary } = getBilingualText(
+                  option.text ?? "",
+                  translatedOptionText,
+                  selectedLanguageCode,
+                  showOriginalAndTranslation,
+                );
+
                 return (
                   <OptionCard
                     key={option.id}
                     label={optionLabel}
-                    text={getOptionText(option, selectedLanguageCode)}
+                    text={optionPrimary}
+                    secondaryText={optionSecondary}
                     imageUri={optionUri}
                     state={state}
                     allOptionsHaveAssets={allOptionsHaveAssets}

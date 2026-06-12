@@ -38,22 +38,39 @@
     "fetchError": "ክልሎችን መክፈት አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
   },
   "home": {
+    "heroLabel": "በዩኬ ኑሮ (Life in the UK)",
+    "heroTitle": "የLife in the UK ፈተናን በብልህነት ይዘጋጁ",
+    "startPractice": "ልምምድ ይጀምሩ",
+    "practicePlan": "የዛሬው የልምምድ እቅድ",
     "selectLanguage": "ቋንቋ ይምረጡ",
     "licenceCategories": "የመንጃ ፈቃድ ምድቦች",
     "theoryPractice": "የቲዎሪ ልምምድ እና ፈተና",
     "questionBank": "የልምምድ ጥያቄዎች",
+    "practiseByTopic": "በአርእስት ይለማመዱ",
+    "practiseByTopicSubtitle": "ስለ ብሪታንያ እሴቶች፣ ታሪክ፣ መንግስት እና ማህበረሰብ ያጥኑ",
     "mockTest": "የሙከራ ፈተና",
+    "takeMockTest": "የሙከራ ፈተና ይውሰዱ",
+    "takeMockTestSubtitle": "ለዋናው 'Life in the UK' ፈተና ይለማመዱ",
     "trafficSigns": "የትራፊክ ምልክቶች",
     "flaggedQuestions": "ምልክት የተደረገባቸው ጥያቄዎች",
+    "goPremium": "ፕሪሚየም ይግዙ",
+    "goPremiumSubtitle": "ሙሉ ጥቅሞችን ያግኙ",
     "pricing": "ዋጋ",
     "profile": "ፕሮፋይል",
+    "reviewFlagged": "ምልክት የተደረገባቸውን ጥያቄዎች ይከልሱ",
+    "reviewFlaggedSubtitle": "ከባድ ሆነው ያገኟቸውን ጥያቄዎች እንደገና ይከልሱ",
     "settings": "ማስተካከያዎች",
+    "settingsSubtitle": "የመተግበሪያ ምርጫዎችን፣ ምዝገባዎችን እና ግዢዎችን ያስተዳድሩ",
     "helpCenter": "የእርዳታ ማዕከል",
+    "helpCenterSubtitle": "ድጋፍ እና ለተለመዱ ጥያቄዎች መልስ ያግኙ",
     "info": "መረጃዎች",
-    "languagesError": "ቋንቋዎችን ምክፈት አልተቻለም",
+    "informationSubtitle": "ተደጋግመው የሚጠየቁ ጥያቄዎች፣ ውሎች፣ ግላዊነት፣ እውቅናዎች",
+    "studyGuide": "መማሪያ",
+    "studyGuideSubtitle": "የLife in the UK መማሪያን ያንብቡ",
+    "languagesError": "ቋንቋዎችን መክፈት አልተቻለም",
     "categoriesError": "ምድቦችን መክፈት አልተቻለም",
     "categoriesEmpty": "ምድቦች አልተገኙም",
-    "loginForCategories": "የመንጃ ፈቃድ ምድቦችን ለማየት ወደ አካውንትዎ ይግቡ"
+    "loginForCategories": "ምድቦችን ለማየት ወደ አካውንትዎ ይግቡ"
   },
   "guest": {
     "preparingApp": "መተግበሪያዎን በማዘጋጀት ላይ...",
@@ -214,6 +231,8 @@
     "viewHistory": "የልምምድ ታሪክዎን ይመልከቱ"
   },
   "question": {
+    "practiceSession": "የልምምድ ዙር",
+    "currentQuestion": "የአሁኑ ጥያቄ",
     "previous": "ቀዳሚ",
     "prev": "ቀዳሚ",
     "next": "ቀጣይ",
@@ -225,6 +244,8 @@
     "flag": "ምልክት አድርግ",
     "flagged": "ምልክት የተደረገበት",
     "noQuestions": "ለዚህ ምድብ ጥያቄዎች አልተገኙም።",
+    "noQuestionsTitle": "ምንም ጥያቄዎች አልተገኙም",
+    "loadingPractice": "ልምምድ እየተጫነ ነው...",
     "failedToSubmit": "መልሱን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
     "failedToComplete": "ዙሩን ማጠናቀቅ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
     "failedToRestart": "ዙሩን እንደገና መጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
@@ -275,7 +296,11 @@
       "categoryWarning": "እባክዎ በመጀመሪያ የመንጃ ፈቃድ ምድብ ይምረጡ።",
       "subscriptionRequired": "የሙከራ ፈተናዎችን ለማግኘት የክፍያ ምዝገባ ያስፈልጋል።",
       "upgradeNow": "አሁን አሻሽል",
-      "freeTestsExhausted": "ሁሉንም ነጻ የሙከራ ፈተናዎች ተጠቅመዋል። ልምምድዎን ለመቀጠል ይመዝገቡ።"
+      "freeTestsExhausted": "ሁሉንም ነጻ የሙከራ ፈተናዎች ተጠቅመዋል። ልምምድዎን ለመቀጠል ይመዝገቡ።",
+      "readyLabel": "ለመጀመር ዝጸንሐ",
+      "freeAccessLabel": "ነፃ ፈተናዎች",
+      "premiumIncluded": "የሙከራ ፈተናዎች ተካትተዋል",
+      "freeTestsRemaining": "{{count}} ነፃ ፈተናዎች ቀርተዋል"
     },
     "screen": {
       "title": "የሙከራ ፈተና",
@@ -368,7 +393,8 @@
       "push": "የ Push ማሳወቂያዎች",
       "reminders": "ማስታወሻዎች",
       "marketing": "ማርኬቲንግ"
-    }
+    },
+    "showOriginalAndTranslation": "ዋናውን እና ትርጉሙን በአንድ ላይ ያሳዩ"
   },
   "trafficSigns": {
     "categories": {

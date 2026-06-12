@@ -1,16 +1,16 @@
 ## Short description
 
 ```text
-Practice driving theory questions, mock tests and traffic signs in multiple languages.
+Practice Life in the UK test questions, mock tests and traffic signs in multiple languages.
 ```
 
 ## Full description
 
 ```text
-Life In The UK Test Practice helps you prepare for your driving license theory exam with confidence. Whether you are learning for the first time or refreshing your knowledge, the app gives you practice questions, mock tests, traffic signs, explanations, and multilingual study tools in one simple place.
+Life In The UK Test Practice helps you prepare for your Life in the UK test with confidence. Whether you are learning for the first time or refreshing your knowledge, the app gives you practice questions, mock tests, traffic signs, explanations, and multilingual study tools in one simple place.
 
 QUESTION BANK
-Practice with 800+ driving exam questions organized by category. Study at your own pace, review detailed explanations, and identify the areas where you need more practice.
+Practice with 800+ test questions organized by category. Study at your own pace, review detailed explanations, and identify the areas where you need more practice.
 
 MOCK TESTS
 Take timed mock tests designed to simulate the real exam experience. Get instant results, review your mistakes, and track your readiness before exam day.
@@ -44,7 +44,7 @@ KEY FEATURES
 
 Life In The UK Test Practice is built for clarity, speed, and accessibility, helping you spend less time navigating and more time learning.
 
-Download Life In The UK Test Practice today and start preparing for your driving license exam.
+Download Life In The UK Test Practice today and start preparing for your Life in the UK test.
 
 Terms of Use: https://lifeintheuktestpractice.uk/terms
 Privacy Policy: https://lifeintheuktestpractice.uk/privacy

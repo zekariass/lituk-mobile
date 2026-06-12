@@ -50,7 +50,7 @@ export function SplashScreen({ onReady }: SplashScreenProps) {
 
         {/* Tagline */}
         <Text className="mt-2 text-center text-base text-gray-400">
-          Practice. Learn. Pass.
+          {t("splash.tagline")}
         </Text>
       </Animated.View>
 

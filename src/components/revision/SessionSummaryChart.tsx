@@ -180,7 +180,7 @@ export function SessionSummaryChart({
                 lineHeight: 44,
               }}
             >
-              {displayAccuracy}%
+              {t("common.percentage", { value: displayAccuracy })}
             </Text>
             <Text
               style={{

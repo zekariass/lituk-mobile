@@ -10,6 +10,7 @@ import {
   Linking,
 } from "react-native";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RouteProp } from "@react-navigation/native";
@@ -52,11 +53,15 @@ function sortByPrice(packages: PurchasesPackage[]): PurchasesPackage[] {
   return [...packages].sort((a, b) => a.product.price - b.product.price);
 }
 
-function getPlanDurationLabel(packageId: string, productId?: string): string {
+function getPlanDurationLabel(
+  t: TFunction,
+  packageId: string,
+  productId?: string,
+): string {
   const source = `${packageId ?? ""} ${productId ?? ""}`.toLowerCase();
 
   if (source.includes("lifetime")) {
-    return "Lifetime";
+    return t("subscriptions.planDurationLifetime");
   }
 
   const match = source.match(/(?:_|-|:)(\d+)(?:_|-)(day|week|month|year)s?\b/);
@@ -69,10 +74,10 @@ function getPlanDurationLabel(packageId: string, productId?: string): string {
   const unit = match[2];
 
   const unitLabelMap: Record<string, string> = {
-    day: "Day",
-    week: "Week",
-    month: "Month",
-    year: "Year",
+    day: t("subscriptions.planDurationDay"),
+    week: t("subscriptions.planDurationWeek"),
+    month: t("subscriptions.planDurationMonth"),
+    year: t("subscriptions.planDurationYear"),
   };
 
   const unitLabel = unitLabelMap[unit] ?? unit;
@@ -247,7 +252,7 @@ export function PaywallScreen() {
     setIsRestoring(false);
 
     if (success) {
-      Alert.alert("✓", t("subscriptions.premiumActive"));
+      Alert.alert(t("common.success"), t("subscriptions.premiumActive"));
       setFlowState("success");
     } else {
       Alert.alert(t("subscriptions.noActivePurchases"));
@@ -263,7 +268,7 @@ export function PaywallScreen() {
       const success = await restore();
       setIsRestoring(false);
       if (success) {
-        Alert.alert("✓", t("subscriptions.premiumActive"));
+        Alert.alert(t("common.success"), t("subscriptions.premiumActive"));
         setFlowState("success");
       } else {
         Alert.alert(t("subscriptions.noActivePurchases"));
@@ -373,8 +378,8 @@ export function PaywallScreen() {
 
   const renderPackage = (pkg: PurchasesPackage) => {
     const product = pkg.product;
-    const durationLabel = getPlanDurationLabel(pkg.identifier, product.identifier);
-    const planName = durationLabel || product.title || "Subscription";
+    const durationLabel = getPlanDurationLabel(t, pkg.identifier, product.identifier);
+    const planName = durationLabel || product.title || t("subscriptions.subscriptionFallback");
     return (
       <TouchableOpacity
         key={pkg.identifier}
@@ -591,7 +596,7 @@ export function PaywallScreen() {
       {flowState === "error" && renderError()}
       {flowState === "success" && renderSuccess()}
       {flowState === "purchasing" && (
-        <LoadingState message={t("subscriptions.purchase") + "..."} />
+        <LoadingState message={t("subscriptions.purchaseEllipsis")} />
       )}
       {flowState === "offerings" && renderOfferings()}
 

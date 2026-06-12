@@ -32,7 +32,7 @@ export function PrivacyPolicyScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text className="mt-4 text-xs text-gray-500 dark:text-gray-400">
-          Last updated: {LAST_UPDATED}
+          {t("info.lastUpdated", { date: LAST_UPDATED })}
         </Text>
 
         {/* 1 */}
@@ -85,7 +85,7 @@ export function PrivacyPolicyScreen() {
 
         <SubHeading>3.4 Location and Jurisdiction Information</SubHeading>
         <Paragraph>
-          We collect your selected country and jurisdiction information to provide you with relevant driving theory test content specific to your region. This is selected by you during initial setup and stored locally on your device.
+          We collect your selected country and jurisdiction information to provide you with relevant Life in the UK test content specific to your region. This is selected by you during initial setup and stored locally on your device.
         </Paragraph>
 
         {/* 4 */}
@@ -102,7 +102,7 @@ export function PrivacyPolicyScreen() {
         <Paragraph>
           We use the information we collect for the following purposes:
         </Paragraph>
-        <BulletItem>Service Delivery: To provide, maintain, and improve our driving theory test preparation services</BulletItem>
+        <BulletItem>Service Delivery: To provide, maintain, and improve our Life in the UK test preparation services</BulletItem>
         <BulletItem>Account Management: To create and manage your registered account or guest user account</BulletItem>
         <BulletItem>Personalization: To customise your learning experience, track your progress, and show relevant app content</BulletItem>
         <BulletItem>Payment and Subscription Management: To manage subscriptions, purchase status, billing events, and premium access through RevenueCat and the applicable app store billing provider</BulletItem>
@@ -239,7 +239,7 @@ export function PrivacyPolicyScreen() {
         {/* 15 */}
         <SectionHeading>{"15. Children's Privacy"}</SectionHeading>
         <Paragraph>
-          Life In The UK Test Practice is not intended for children under the age of 13, and we do not knowingly collect personal information from children under 13. Our services are intended for users who are old enough to prepare for driving theory tests in their jurisdiction. If you are a parent or guardian and believe that a child has provided us with personal information, please contact us and we will take steps to delete the information.
+          Life In The UK Test Practice is not intended for children under the age of 13, and we do not knowingly collect personal information from children under 13. Our services are intended for users who are old enough to prepare for the Life in the UK test. If you are a parent or guardian and believe that a child has provided us with personal information, please contact us and we will take steps to delete the information.
         </Paragraph>
         <Paragraph>
           If Life In The UK Test Practice is ever made available to children or families, we will update this Privacy Policy and our data practices to comply with applicable children's privacy laws and Google Play Families Policy requirements.

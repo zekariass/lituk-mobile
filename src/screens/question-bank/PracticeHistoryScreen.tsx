@@ -597,7 +597,7 @@ import {
 } from "react-native";
 import { useResolvedTheme } from "@/hooks/useResolvedTheme";
 import { useTranslation } from "react-i18next";
-import { useNavigation, useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute, useFocusEffect } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RouteProp } from "@react-navigation/native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -618,7 +618,8 @@ import { useContentDirection } from "@/hooks/useContentDirection";
 import { useHomeLanguages } from "@/hooks/useHomeLanguages";
 import { useCategories } from "@/hooks/useCategories";
 
-import { getLocalizedText } from "@/utils/content-utils";
+import { getLocalizedText, getBilingualText } from "@/utils/content-utils";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { brandColors, queryClient } from "@/config";
 import { QUERY_KEYS } from "@/constants";
 
@@ -858,6 +859,10 @@ export function PracticeHistoryScreen() {
   const selectLanguage = useLanguageStore((s) => s.selectLanguage);
   const isRTL = contentDirection === "rtl";
 
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
+
   const { languages } = useHomeLanguages();
   const { isDark } = useResolvedTheme();
 
@@ -909,14 +914,13 @@ export function PracticeHistoryScreen() {
     }
   }, [isAuthenticated, categoryId, navigation]);
 
-  const hasAutoOpened = useRef(false);
-
-  useEffect(() => {
-    if (completedSessionIds.length > 0 && !hasAutoOpened.current) {
-      hasAutoOpened.current = true;
-      openCompletedSession(completedSessionIds[0]);
-    }
-  }, [completedSessionIds.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useFocusEffect(
+    useCallback(() => {
+      if (completedSessionIds.length > 0) {
+        openCompletedSession(completedSessionIds[0]);
+      }
+    }, [completedSessionIds.length, openCompletedSession]),
+  );
 
   const handleBack = useCallback(() => {
     navigation.navigate("Categories", { licenceCategoryId });
@@ -1225,11 +1229,17 @@ export function PracticeHistoryScreen() {
                     const isCorrect = Boolean(attempt?.isCorrect);
                     const hasAttempt = attempt != null;
 
-                    const questionText = getLocalizedText(
+                    const translatedQuestionText = getLocalizedText(
                       question.text,
                       question.translations,
                       contentLanguage,
                       ["question", "text", "body"],
+                    );
+                    const { primary: questionPrimary, secondary: questionSecondary } = getBilingualText(
+                      question.text ?? "",
+                      translatedQuestionText,
+                      contentLanguage,
+                      showOriginalAndTranslation,
                     );
 
                     const correctOptionId = question.options.find(
@@ -1326,8 +1336,20 @@ export function PracticeHistoryScreen() {
                                   fontWeight: "700",
                                 }}
                               >
-                                {questionText}
+                                {questionPrimary}
                               </Text>
+                              {questionSecondary && (
+                                <Text
+                                  className="mt-1 text-xs italic leading-5 text-gray-500 dark:text-gray-400"
+                                  numberOfLines={isExpanded ? undefined : 2}
+                                  style={{
+                                    textAlign: isRTL ? "right" : "left",
+                                    writingDirection: contentDirection,
+                                  }}
+                                >
+                                  {questionSecondary}
+                                </Text>
+                              )}
                             </View>
 
                             <View className="h-9 w-9 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">

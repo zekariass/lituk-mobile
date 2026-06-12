@@ -17,10 +17,12 @@ import { OptionList } from "./OptionList";
 import { AssetRenderer } from "./ImageViewer";
 import {
   getLocalizedText,
+  getBilingualText,
   normalizeExplanationText,
   normalizeTipText,
   sortAssets,
 } from "@/utils/content-utils";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { sanitizeHtml } from "@/utils/html-utils";
 import { brandColors } from "@/config";
 import type { FlaggedQuestionResponse } from "@/types/flagged-questions";
@@ -48,6 +50,11 @@ export function FlaggedQuestionAccordion({
 
   // RTL direction utilities
   const dir = useContentDirection();
+
+  // Bilingual setting
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
 
   // Languages for switcher
   const { languages } = useHomeLanguages();
@@ -97,8 +104,8 @@ export function FlaggedQuestionAccordion({
     setLocalLanguage(selectedLangCode || "");
   }, [selectedLangCode]);
 
-  // Compute question text using local language
-  const questionText = useMemo(() => {
+  // Compute bilingual question text
+  const translatedQuestionText = useMemo(() => {
     const original = question.question || question.text || "";
     if (!localLanguage || !question.translations) return original;
     return getLocalizedText(original, question.translations, localLanguage, [
@@ -106,6 +113,13 @@ export function FlaggedQuestionAccordion({
       "text",
     ]);
   }, [question, localLanguage]);
+
+  const { primary: questionPrimary, secondary: questionSecondary } = getBilingualText(
+    question.question || question.text || "",
+    translatedQuestionText,
+    localLanguage,
+    showOriginalAndTranslation,
+  );
 
   // Auto-show explanation & tips on first option selection
   useEffect(() => {
@@ -234,14 +248,26 @@ export function FlaggedQuestionAccordion({
               writingDirection: contentDirection,
             }}
           >
-            {questionText}
+            {questionPrimary}
           </Text>
+          {questionSecondary && (
+            <Text
+              className="mt-0.5 text-xs italic text-gray-500 dark:text-gray-400"
+              numberOfLines={2}
+              style={{
+                textAlign: isRTL ? "right" : "left",
+                writingDirection: contentDirection,
+              }}
+            >
+              {questionSecondary}
+            </Text>
+          )}
           <Text
             className="mt-0.5 text-xs text-gray-500 dark:text-gray-400"
             numberOfLines={1}
             style={{ textAlign: isRTL ? "right" : "left", writingDirection: contentDirection }}
           >
-            {question.categoryName}
+            {/* {question.categoryName} */}
           </Text>
         </View>
         <MaterialCommunityIcons
@@ -283,8 +309,19 @@ export function FlaggedQuestionAccordion({
               writingDirection: contentDirection,
             }}
           >
-            {t("flagged.questionNumber", { id: question.id })}{" "}{questionText}
+            {t("flagged.questionNumber", { id: question.id })}{" "}{questionPrimary}
           </Text>
+          {questionSecondary && (
+            <Text
+              className="mb-1 text-sm italic text-gray-500 dark:text-gray-400"
+              style={{
+                textAlign: isRTL ? "right" : "left",
+                writingDirection: contentDirection,
+              }}
+            >
+              {questionSecondary}
+            </Text>
+          )}
 
           {/* Options */}
           <OptionList
@@ -413,17 +450,40 @@ export function FlaggedQuestionAccordion({
               </View>
               {explanation ? (
                 <>
-                  <Text
-                    className="text-sm leading-5 text-gray-800 dark:text-gray-200"
-                    style={{
-                      textAlign: "justify",
-                      writingDirection: contentDirection,
-                    }}
-                  >
-                    {sanitizeHtml(
-                      normalizeExplanationText(explanation, localLanguage),
-                    )}
-                  </Text>
+                  {(() => {
+                    const originalExplanation = explanation.text ?? "";
+                    const translatedExplanation = normalizeExplanationText(explanation, localLanguage);
+                    const { primary: explanationPrimary, secondary: explanationSecondary } = getBilingualText(
+                      originalExplanation,
+                      translatedExplanation,
+                      localLanguage,
+                      showOriginalAndTranslation,
+                    );
+                    return (
+                      <>
+                        <Text
+                          className="text-sm leading-5 text-gray-800 dark:text-gray-200"
+                          style={{
+                            textAlign: "justify",
+                            writingDirection: contentDirection,
+                          }}
+                        >
+                          {sanitizeHtml(explanationPrimary)}
+                        </Text>
+                        {explanationSecondary && (
+                          <Text
+                            className="mt-2 text-xs italic leading-5 text-gray-500 dark:text-gray-400"
+                            style={{
+                              textAlign: "justify",
+                              writingDirection: contentDirection,
+                            }}
+                          >
+                            {sanitizeHtml(explanationSecondary)}
+                          </Text>
+                        )}
+                      </>
+                    );
+                  })()}
                   {explanation.assets && sortAssets(explanation.assets).length > 0 && (
                     <View className="mt-3">
                       <AssetRenderer assets={sortAssets(explanation.assets)} />

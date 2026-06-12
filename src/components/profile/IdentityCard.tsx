@@ -63,7 +63,7 @@ export function IdentityCard({
         {/* Info */}
         <View className="ml-4 flex-1">
           <Text className="text-lg font-bold text-gray-900 dark:text-white">
-            {fullName || (isGuest ? "Guest User" : "User")}
+            {fullName || (isGuest ? t("profile.guestUser") : t("profile.userFallback"))}
           </Text>
 
           <View className="mt-1 flex-row items-center">

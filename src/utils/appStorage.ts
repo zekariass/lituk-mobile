@@ -19,6 +19,7 @@ const APP_STORAGE_KEYS = {
   SELECTED_LICENCE_CATEGORY_ID: "selected_licence_category_id",
   SELECTED_LICENCE_CATEGORY_CODE: "selected_licence_category_code",
   PENDING_MIGRATION_OLD_USER_ID: "pending_migration_old_user_id",
+  SHOW_ORIGINAL_AND_TRANSLATION: "show_original_and_translation",
 } as const;
 
 type AppStorageKey = (typeof APP_STORAGE_KEYS)[keyof typeof APP_STORAGE_KEYS];

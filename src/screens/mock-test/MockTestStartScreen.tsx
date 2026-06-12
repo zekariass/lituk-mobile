@@ -695,7 +695,8 @@ export function MockTestStartScreen() {
     } finally {
       setIsLoading(false);
     }
-  }, [jurisdictionId, selectedLicenceCategoryId, t]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jurisdictionId, selectedLicenceCategoryId]);
 
   useEffect(() => {
     loadData();

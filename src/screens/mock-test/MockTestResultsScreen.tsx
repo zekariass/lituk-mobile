@@ -955,7 +955,9 @@ import { useHomeLanguages } from "@/hooks/useHomeLanguages";
 import { useLanguageStore } from "@/store/language";
 
 import { fetchMockTestResults } from "@/api/mock-test";
-import { sortAssets } from "@/utils/content-utils";
+import { sortAssets, getBilingualText } from "@/utils/content-utils";
+import { sanitizeHtml } from "@/utils/html-utils";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { brandColors } from "@/config";
 
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
@@ -1325,6 +1327,10 @@ export function MockTestResultsScreen() {
     const lang = languages.find((l) => l.id === selectedLanguageId);
     return lang?.code ?? "";
   }, [languages, selectedLanguageId]);
+
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
 
   const params = route.params as
     | { testId?: number; results?: SubmitMockTestAnswersResponse }
@@ -1863,6 +1869,7 @@ export function MockTestResultsScreen() {
                 direction={direction}
                 isDark={isDark}
                 t={t}
+                showOriginalAndTranslation={showOriginalAndTranslation}
               />
             )}
 
@@ -1959,6 +1966,7 @@ interface QuestionReviewCardProps {
   direction: ReturnType<typeof useContentDirection>;
   isDark: boolean;
   t: ReturnType<typeof useTranslation>["t"];
+  showOriginalAndTranslation: boolean;
 }
 
 function QuestionReviewCard({
@@ -1969,29 +1977,64 @@ function QuestionReviewCard({
   direction,
   isDark,
   t,
+  showOriginalAndTranslation,
 }: QuestionReviewCardProps) {
-  const questionText = getLocalizedString(
-    q.question?.question ?? "",
+  // Question text
+  const questionOriginal = q.question?.question ?? "";
+  const questionTranslated = getLocalizedString(
+    questionOriginal,
     q.question?.translations,
     selectedLanguageCode,
     ["text", "question"],
   );
+  const { primary: questionPrimary, secondary: questionSecondary } = getBilingualText(
+    questionOriginal,
+    questionTranslated,
+    selectedLanguageCode,
+    showOriginalAndTranslation,
+  );
 
-  const selectedTexts = (q.selectedOptions ?? (q.selectedOption ? [q.selectedOption] : []))
+  // Your answer
+  const selectedOptions = q.selectedOptions ?? (q.selectedOption ? [q.selectedOption] : []);
+  const yourAnswerOriginal = selectedOptions.map((o) => o.text ?? "").filter(Boolean).join("; ");
+  const yourAnswerTranslated = selectedOptions
     .map((o) => getLocalizedString(o.text ?? "", o.translations, selectedLanguageCode, ["text"]))
-    .filter(Boolean);
-  const yourAnswerText = selectedTexts.join("; ");
+    .filter(Boolean)
+    .join("; ");
+  const { primary: yourAnswerPrimary, secondary: yourAnswerSecondary } = getBilingualText(
+    yourAnswerOriginal,
+    yourAnswerTranslated,
+    selectedLanguageCode,
+    showOriginalAndTranslation,
+  );
 
-  const correctTexts = (q.correctOptions ?? (q.correctOption ? [q.correctOption] : []))
+  // Correct answer
+  const correctOptions = q.correctOptions ?? (q.correctOption ? [q.correctOption] : []);
+  const correctAnswerOriginal = correctOptions.map((o) => o.text ?? "").filter(Boolean).join("; ");
+  const correctAnswerTranslated = correctOptions
     .map((o) => getLocalizedString(o.text ?? "", o.translations, selectedLanguageCode, ["text"]))
-    .filter(Boolean);
-  const correctAnswerText = correctTexts.join("; ");
+    .filter(Boolean)
+    .join("; ");
+  const { primary: correctAnswerPrimary, secondary: correctAnswerSecondary } = getBilingualText(
+    correctAnswerOriginal,
+    correctAnswerTranslated,
+    selectedLanguageCode,
+    showOriginalAndTranslation,
+  );
 
-  const explanationText = getLocalizedString(
-    q.explanation?.text ?? "",
+  // Explanation
+  const explanationOriginal = q.explanation?.text ?? "";
+  const explanationTranslated = getLocalizedString(
+    explanationOriginal,
     q.explanation?.translations,
     selectedLanguageCode,
     ["text", "explanation"],
+  );
+  const { primary: explanationPrimary, secondary: explanationSecondary } = getBilingualText(
+    explanationOriginal,
+    explanationTranslated,
+    selectedLanguageCode,
+    showOriginalAndTranslation,
   );
 
   const questionAssets = sortAssets(q.question?.assets ?? []);
@@ -2050,30 +2093,43 @@ function QuestionReviewCard({
             writingDirection: direction.writingDirection,
           }}
         >
-          {questionText}
+          {questionPrimary}
         </Text>
+        {questionSecondary && (
+          <Text
+            className="mt-1 text-sm italic leading-6 text-gray-500 dark:text-gray-400"
+            style={{
+              textAlign: direction.textAlign,
+              writingDirection: direction.writingDirection,
+            }}
+          >
+            {questionSecondary}
+          </Text>
+        )}
 
         <View className="mt-4 gap-3">
           <AnswerBox
             label={t("mockTest.result.yourAnswer")}
-            text={yourAnswerText}
+            text={yourAnswerPrimary}
+            secondaryText={yourAnswerSecondary}
             correct={q.isCorrect}
-            // asset={q.selectedOption?.asset}
             direction={direction}
+            isDark={isDark}
           />
 
           {!q.isCorrect && (
             <AnswerBox
               label={t("mockTest.result.correctAnswer")}
-              text={correctAnswerText}
+              text={correctAnswerPrimary}
+              secondaryText={correctAnswerSecondary}
               correct
-              // asset={q.correctOption?.asset}
               direction={direction}
+              isDark={isDark}
             />
           )}
         </View>
 
-        {explanationText ? (
+        {explanationPrimary ? (
           <View className="mt-4 rounded-3xl bg-gray-50 p-4 dark:bg-gray-800">
             <Text
               className="mb-2 text-xs font-extrabold uppercase tracking-wide text-gray-500 dark:text-gray-400"
@@ -2087,7 +2143,7 @@ function QuestionReviewCard({
 
             <RenderHtml
               contentWidth={SCREEN_WIDTH - 80}
-              source={{ html: explanationText }}
+              source={{ html: explanationPrimary }}
               baseStyle={{
                 color: isDark ? "#CBD5E1" : "#374151",
                 fontSize: Math.round(15 * (SCREEN_WIDTH >= 768 ? 1.3 : 1)),
@@ -2100,6 +2156,17 @@ function QuestionReviewCard({
                 a: { color: brandColors.primary },
               }}
             />
+            {explanationSecondary && (
+              <Text
+                className="mt-2 text-xs italic leading-5 text-gray-500 dark:text-gray-400"
+                style={{
+                  textAlign: direction.textAlign,
+                  writingDirection: direction.writingDirection,
+                }}
+              >
+                {sanitizeHtml(explanationSecondary)}
+              </Text>
+            )}
 
             {(q.explanation?.assets?.length ?? 0) > 0 && (
               <View className="mt-3 overflow-hidden rounded-2xl">
@@ -2118,6 +2185,7 @@ function QuestionReviewCard({
 type AnswerBoxProps = {
   label: string;
   text: string;
+  secondaryText?: string;
   correct: boolean;
   asset?: {
     url: string;
@@ -2126,9 +2194,10 @@ type AnswerBoxProps = {
     alt?: string;
   };
   direction: ReturnType<typeof useContentDirection>;
+  isDark: boolean;
 };
 
-function AnswerBox({ label, text, correct, asset, direction }: AnswerBoxProps) {
+function AnswerBox({ label, text, secondaryText, correct, asset, direction, isDark }: AnswerBoxProps) {
   const color = correct ? "#10B981" : "#EF4444";
 
   return (
@@ -2183,6 +2252,18 @@ function AnswerBox({ label, text, correct, asset, direction }: AnswerBoxProps) {
       >
         {text}
       </Text>
+      {secondaryText && (
+        <Text
+          className="mt-1 text-xs italic leading-5"
+          style={{
+            color: isDark ? "#9CA3AF" : "#6B7280",
+            textAlign: direction.textAlign,
+            writingDirection: direction.writingDirection,
+          }}
+        >
+          {secondaryText}
+        </Text>
+      )}
     </View>
   );
 }

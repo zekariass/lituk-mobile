@@ -31,41 +31,33 @@ export function AccountDeletionScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* ── Registered Users ────────────────────────────── */}
-        <SectionHeading>Registered Users</SectionHeading>
+        <SectionHeading>{t("info.registeredUsers")}</SectionHeading>
         <Paragraph>
-          Registered users can delete their Life In The UK Test Practice account themselves
-          from the Profile screen in the mobile app or from the Profile page on
-          the website.
+          {t("info.registeredUsersDescription", { appName: t("common.appName") })}
         </Paragraph>
-        <Paragraph>To delete your registered account:</Paragraph>
+        <Paragraph>{t("info.deleteAccountInstructions")}</Paragraph>
         <BulletItem>
-          Open the Life In The UK Test Practice mobile app or website.
+          {t("info.deleteAccountStep1", { appName: t("common.appName") })}
         </BulletItem>
         <BulletItem>
-          Go to the Profile screen or Profile page.
+          {t("info.deleteAccountStep2")}
         </BulletItem>
-        <BulletItem>Select the account deletion option.</BulletItem>
-        <BulletItem>
-          Confirm that you want to delete your account.
-        </BulletItem>
+        <BulletItem>{t("info.deleteAccountStep3")}</BulletItem>
+        <BulletItem>{t("info.deleteAccountStep4")}</BulletItem>
 
         {/* ── Guest Users ─────────────────────────────────── */}
-        <SectionHeading>Guest Users</SectionHeading>
+        <SectionHeading>{t("info.guestUsers")}</SectionHeading>
         <Paragraph>
-          Guest users are available only in the Life In The UK Test Practice mobile app. There
-          are no guest users on the Life In The UK Test Practice website.
+          {t("info.guestUsersDescription", { appName: t("common.appName") })}
         </Paragraph>
         <Paragraph>
-          Guest users can reset their history data in the mobile app. When a
-          guest user resets their history data, the existing guest history data
-          is cleared and a new empty guest account is created automatically.
+          {t("info.guestUsersResetDescription")}
         </Paragraph>
 
         {/* ── Need Help? ──────────────────────────────────── */}
-        <SectionHeading>Need Help?</SectionHeading>
+        <SectionHeading>{t("info.needHelp")}</SectionHeading>
         <Paragraph>
-          If you encounter an error, or if you do not have access to the mobile
-          app or website to delete your account, please contact us at:
+          {t("info.needHelpDescription")}
         </Paragraph>
         <Paragraph>
           <LinkText href="mailto:support@lifeintheuktestpractice.uk">
@@ -73,7 +65,7 @@ export function AccountDeletionScreen() {
           </LinkText>
         </Paragraph>
         <Paragraph>
-          {"You can also reach us using our "}
+          {t("info.contactUsFormPrefix")}
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={() =>
@@ -81,10 +73,10 @@ export function AccountDeletionScreen() {
             }
           >
             <Text className="text-sm leading-6 text-blue-600 underline dark:text-blue-400">
-              Contact Us
+              {t("info.contactUs")}
             </Text>
           </TouchableOpacity>
-          {" form."}
+          {t("info.contactUsFormSuffix")}
         </Paragraph>
 
         <View className="mt-4 mb-2" />

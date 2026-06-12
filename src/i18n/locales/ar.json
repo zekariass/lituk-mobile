@@ -38,22 +38,39 @@
     "fetchError": "فشل في تحميل المناطق. يرجى المحاولة مرة أخرى."
   },
   "home": {
+    "heroLabel": "الحياة في المملكة المتحدة",
+    "heroTitle": "استعد بذكاء لاختبار الحياة في المملكة المتحدة",
+    "startPractice": "ابدأ التدريب",
+    "practicePlan": "خطة التدريب اليومية",
     "selectLanguage": "اختر اللغة",
-    "licenceCategories": "فئات الرخصة",
-    "theoryPractice": "الممارسة النظرية والامتحان",
-    "questionBank": "أسئلة الممارسة",
-    "mockTest": "امتحان تجريبي",
+    "licenceCategories": "فئات الرخص",
+    "theoryPractice": "التدريب النظري والامتحان",
+    "questionBank": "أسئلة التدريب",
+    "practiseByTopic": "التدريب حسب الموضوع",
+    "practiseByTopicSubtitle": "ادرس القيم البريطانية، التاريخ، الحكومة، والمجتمع",
+    "mockTest": "الاختبار التجريبي",
+    "takeMockTest": "خض اختباراً تجريبياً",
+    "takeMockTestSubtitle": "محاكاة لاختبار الحياة في المملكة المتحدة الحقيقي",
     "trafficSigns": "إشارات المرور",
-    "flaggedQuestions": "الأسئلة المحددة",
+    "flaggedQuestions": "الأسئلة المميزة بعلامة",
+    "goPremium": "الترقية إلى بريميوم",
+    "goPremiumSubtitle": "فتح الوصول الكامل",
     "pricing": "الأسعار",
     "profile": "الملف الشخصي",
+    "reviewFlagged": "مراجعة الأسئلة المميزة",
+    "reviewFlaggedSubtitle": "العودة إلى الأسئلة التي وجدتها صعبة",
     "settings": "الإعدادات",
+    "settingsSubtitle": "إدارة تفضيلات التطبيق، الاشتراكات والمشتريات",
     "helpCenter": "مركز المساعدة",
+    "helpCenterSubtitle": "احصل على الدعم والإجابات على الأسئلة الشائعة",
     "info": "معلومات",
+    "informationSubtitle": "الأسئلة الشائعة، الشروط، الخصوصية، الاعترافات، والاتصال",
+    "studyGuide": "دليل الدراسة",
+    "studyGuideSubtitle": "اقرأ دليل الدراسة الرسمي لامتحان Life in the UK",
     "languagesError": "فشل في تحميل اللغات",
     "categoriesError": "فشل في تحميل الفئات",
     "categoriesEmpty": "لا توجد فئات متاحة",
-    "loginForCategories": "قم بتسجيل الدخول لعرض فئات الرخصة"
+    "loginForCategories": "سجل الدخول لعرض فئات الرخص"
   },
   "guest": {
     "preparingApp": "جارٍ إعداد التطبيق الخاص بك...",
@@ -214,20 +231,24 @@
     "viewHistory": "عرض سجل الممارسة"
   },
   "question": {
+    "practiceSession": "جلسة تدريبية",
+    "currentQuestion": "السؤال الحالي",
     "previous": "السابق",
     "prev": "السابق",
     "next": "التالي",
     "finish": "إنهاء",
     "restart": "إعادة البدء",
-    "explanation": "الشرح",
+    "explanation": "شرح",
     "tips": "نصائح",
     "tipNumber": "نصيحة {{number}}",
-    "flag": "تحديد",
-    "flagged": "محدد",
+    "flag": "وضع علامة",
+    "flagged": "محدد بعلامة",
     "noQuestions": "لا توجد أسئلة متاحة لهذه الفئة.",
-    "failedToSubmit": "فشل في إرسال الإجابة. يرجى المحاولة مرة أخرى.",
-    "failedToComplete": "فشل في إكمال الجلسة. يرجى المحاولة مرة أخرى.",
-    "failedToRestart": "فشل في إعادة بدء الجلسة. يرجى المحاولة مرة أخرى."
+    "noQuestionsTitle": "لا توجد أسئلة متاحة",
+    "loadingPractice": "جاري تحميل التدريب...",
+    "failedToSubmit": "فشل إرسال الإجابة. يرجى المحاولة مرة أخرى.",
+    "failedToComplete": "فشل إكمال الجلسة. يرجى المحاولة مرة أخرى.",
+    "failedToRestart": "فشل إعادة بدء الجلسة. يرجى المحاولة مرة أخرى."
   },
   "history": {
     "title": "سجل الممارسة",
@@ -275,7 +296,11 @@
       "categoryWarning": "يرجى تحديد فئة الرخصة أولاً.",
       "subscriptionRequired": "مطلوب اشتراك نشط للوصول إلى الامتحانات التجريبية.",
       "upgradeNow": "الترقية الآن",
-      "freeTestsExhausted": "لقد استخدمت جميع امتحاناتك التجريبية المجانية. اشترك لمواصلة التمرين."
+      "freeTestsExhausted": "لقد استخدمت جميع امتحاناتك التجريبية المجانية. اشترك لمواصلة التمرين.",
+      "readyLabel": "جاهز للبدء",
+      "freeAccessLabel": "الوصول المجاني",
+      "premiumIncluded": "الاختبارات التجريبية متضمنة",
+      "freeTestsRemaining": "{{count}} اختبارات مجانية متبقية"
     },
     "screen": {
       "title": "امتحان تجريبي",
@@ -368,7 +393,8 @@
       "push": "الإشعارات الفورية",
       "reminders": "التذكيرات",
       "marketing": "التسويق"
-    }
+    },
+    "showOriginalAndTranslation": "Show original and translation"
   },
   "trafficSigns": {
     "categories": {

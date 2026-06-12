@@ -38,6 +38,20 @@ export const normalizeTipText = (tip: Tip, locale: string): string => {
   ]);
 };
 
+export function getBilingualText(
+  original: string | undefined,
+  translated: string,
+  locale: string,
+  showOriginalAndTranslation: boolean,
+): { primary: string; secondary?: string } {
+  const orig = (original ?? "").trim();
+  const trans = translated.trim();
+  if (locale === "en" || !showOriginalAndTranslation || orig === trans) {
+    return { primary: trans };
+  }
+  return { primary: orig, secondary: trans };
+}
+
 export const sortAssets = (
   assets: QuestionAsset[] | undefined,
 ): QuestionAsset[] =>

@@ -229,10 +229,10 @@ export function InfoScreen() {
               />
             </View>
             <Text className="text-lg font-bold text-gray-900 dark:text-white">
-              Life In The Uk Test Practice
+              {t("common.appName")}
             </Text>
             <Text className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
-              Practice. Learn. Pass.
+              {t("info.companyTagline")}
             </Text>
           </View>
 

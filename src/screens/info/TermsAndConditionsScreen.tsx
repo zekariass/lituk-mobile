@@ -30,41 +30,41 @@ export function TermsAndConditionsScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text className="mt-4 text-xs text-gray-500 dark:text-gray-400">
-          Last updated: April 16, 2026
+          {t("info.lastUpdated", { date: "April 16, 2026" })}
         </Text>
 
         {/* Crown Copyright */}
-        <SectionHeading>Crown Copyright Acknowledgements</SectionHeading>
+        <SectionHeading>{t("info.acknowledgements")}</SectionHeading>
         <View className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950">
           <Text className="mb-1 text-sm font-semibold text-amber-900 dark:text-amber-200">
-            Acknowledgement 1
+            {t("info.acknowledgement1Title")}
           </Text>
           <Text className="text-sm leading-6 text-amber-800 dark:text-amber-300">
-            The Driver and Vehicle Standards Agency (DVSA) has given permission for the reproduction of Crown copyright material. DVSA does not accept responsibility for the accuracy of the reproduction.
+            {t("info.acknowledgement1Text")}
           </Text>
         </View>
         <View className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950">
           <Text className="mb-1 text-sm font-semibold text-amber-900 dark:text-amber-200">
-            Acknowledgement 2
+            {t("info.acknowledgement2Title")}
           </Text>
           <Text className="text-sm leading-6 text-amber-800 dark:text-amber-300">
-            This product includes the Driver and Vehicle Standards Agency (DVSA) revision question bank.
+            {t("info.acknowledgement2Text")}
           </Text>
         </View>
 
         <View className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950">
           <Text className="mb-1 text-sm font-semibold text-amber-900 dark:text-amber-200">
-            Acknowledgement 3
+            {t("info.acknowledgement3Title")}
           </Text>
           <Text className="text-sm leading-6 text-amber-800 dark:text-amber-300">
-            Contains public sector information licensed under the Open Government Licence v3.0.
+            {t("info.acknowledgement3Text")}
           </Text>
         </View>
 
         {/* 1 */}
         <SectionHeading>1. Introduction</SectionHeading>
         <Paragraph>
-          {"Welcome to Life In The Uk Test Practice (\"we,\" \"our,\" or \"us\"). These Terms and Conditions (\"Terms\") govern your access to and use of the Life In The Uk Test Practice website, mobile application, and all related services (collectively, the \"Service\"). Life In The Uk Test Practice is a driving theory test preparation platform designed to help learner drivers study for the UK driving theory test."}
+          {"Welcome to Life In The Uk Test Practice (\"we,\" \"our,\" or \"us\"). These Terms and Conditions (\"Terms\") govern your access to and use of the Life In The Uk Test Practice website, mobile application, and all related services (collectively, the \"Service\"). Life In The Uk Test Practice is a Life in the UK test preparation platform designed to help users study for the official Life in the UK test."}
         </Paragraph>
         <Paragraph>
           By accessing or using the Service, you agree to be bound by these Terms. If you do not agree with any part of these Terms, you must not use the Service.
@@ -104,10 +104,10 @@ export function TermsAndConditionsScreen() {
         {/* 4 */}
         <SectionHeading>4. Description of the Service</SectionHeading>
         <Paragraph>
-          Life In The Uk Test Practice provides an online driving theory test preparation platform that includes:
+          Life In The Uk Test Practice provides an online Life in the UK test preparation platform that includes:
         </Paragraph>
-        <BulletItem>Practice Questions: A comprehensive bank of theory test questions organised by category and topic</BulletItem>
-        <BulletItem>Mock Tests: Simulated driving theory tests that mirror the format and timing of the real exam</BulletItem>
+        <BulletItem>Practice Questions: A comprehensive bank of practice test questions organised by category and topic</BulletItem>
+        <BulletItem>Mock Tests: Simulated mock tests that mirror the format and timing of the real exam</BulletItem>
         <BulletItem>Traffic Signs: A reference library of traffic signs organised by category to aid visual learning</BulletItem>
         <BulletItem>Flagged Questions: The ability to flag and revisit questions you find challenging</BulletItem>
         <BulletItem>Progress Tracking: Tools to monitor your learning progress, scores, and areas for improvement</BulletItem>
@@ -176,17 +176,17 @@ export function TermsAndConditionsScreen() {
 
         <SubHeading>8.1 AI-Generated Content</SubHeading>
         <Paragraph>
-          Certain contents of tips (images, videos, and text explanations) provided alongside questions are generated or assisted by artificial intelligence. While we review this content for quality and relevance, AI-generated material may occasionally contain inaccuracies or errors. AI-generated content is provided for supplementary educational purposes only and should not be treated as an authoritative or definitive source. You should always refer to official DVSA materials for the most accurate and up-to-date information.
+          Certain contents of tips (images, videos, and text explanations) provided alongside questions are generated or assisted by artificial intelligence. While we review this content for quality and relevance, AI-generated material may occasionally contain inaccuracies or errors. AI-generated content is provided for supplementary educational purposes only and should not be treated as an authoritative or definitive source. You should always refer to official Life in the UK test materials for the most accurate and up-to-date information.
         </Paragraph>
 
         <SubHeading>8.2 No Guarantee of Exam Success</SubHeading>
         <Paragraph>
-          Life In The Uk Test Practice is a study aid and preparation tool. We do not guarantee that using the Service will result in you passing the official UK driving theory test or any other examination. Your success depends on your individual effort, preparation, and performance.
+          Life In The Uk Test Practice is a study aid and preparation tool. We do not guarantee that using the Service will result in you passing the official Life in the UK test or any other examination. Your success depends on your individual effort, preparation, and performance.
         </Paragraph>
 
         <SubHeading>8.3 Accuracy of Content</SubHeading>
         <Paragraph>
-          While we strive to ensure that all content is accurate and up to date, we make no warranties or representations regarding the completeness, accuracy, or reliability of any content on the Service. The DVSA driving theory test content and rules may change, and there may be a delay before such changes are reflected on our platform.
+          While we strive to ensure that all content is accurate and up to date, we make no warranties or representations regarding the completeness, accuracy, or reliability of any content on the Service. The official Life in the UK test content and rules may change, and there may be a delay before such changes are reflected on our platform.
         </Paragraph>
 
         <SubHeading>{"8.4 \"As Is\" Basis"}</SubHeading>
@@ -203,7 +203,7 @@ export function TermsAndConditionsScreen() {
         <BulletItem>Any loss of profits, data, use, goodwill, or other intangible losses</BulletItem>
         <BulletItem>Any damages resulting from your use of or inability to use the Service</BulletItem>
         <BulletItem>Any damages resulting from unauthorised access to or alteration of your data</BulletItem>
-        <BulletItem>Any failure to pass the official driving theory test after using the Service</BulletItem>
+        <BulletItem>Any failure to pass the official Life in the UK test after using the Service</BulletItem>
         <Paragraph>
           Our total liability to you for all claims arising from or related to the Service shall not exceed the amount you paid to us in the twelve (12) months preceding the event giving rise to the claim.
         </Paragraph>

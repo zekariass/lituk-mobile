@@ -149,7 +149,7 @@ export function ProfileScreen() {
       setSelectedLanguageIds([]);
     } catch (e: unknown) {
       const message =
-        e instanceof Error ? e.message : "Failed to add languages";
+        e instanceof Error ? e.message : t("profile.addLanguagesError");
       setError(message);
       Alert.alert(t("profile.common.error"), message);
     } finally {
@@ -186,7 +186,7 @@ export function ProfileScreen() {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER_LANGUAGES] });
       } catch (e: unknown) {
         const message =
-          e instanceof Error ? e.message : "Failed to delete language";
+          e instanceof Error ? e.message : t("profile.deleteLanguageError");
         setError(message);
         Alert.alert(t("profile.common.error"), message);
       } finally {
@@ -232,7 +232,7 @@ export function ProfileScreen() {
     setIsRestoring(false);
 
     if (success) {
-      Alert.alert("✓", t("subscriptions.premiumActive"));
+      Alert.alert(t("common.success"), t("subscriptions.premiumActive"));
     } else {
       Alert.alert(t("subscriptions.noActivePurchases"));
     }

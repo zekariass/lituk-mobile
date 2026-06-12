@@ -2,9 +2,9 @@ import { create } from "zustand";
 import { appStorage } from "@/utils/appStorage";
 import i18n from "@/i18n";
 
-type SupportedLocale = "en" | "am" | "ti" | "so" | "ar";
+type SupportedLocale = "en" | "am" | "ti" | "so" | "ar" | "bg" | "bn" | "es" | "it" | "pa" | "pl" | "pt" | "ro" | "ur" | "zh" | "cs" | "dr" | "el" | "fa" | "fr" | "gu" | "hi" | "hu" | "ku" | "lv" | "ne" | "ps" | "ru" | "sk" | "sq" | "ta" | "tl" | "tr" | "uk";
 
-const SUPPORTED_LOCALES: readonly string[] = ["en", "am", "ti", "so", "ar"];
+const SUPPORTED_LOCALES: readonly string[] = ["en", "am", "ti", "so", "ar", "bg", "bn", "es", "it", "pa", "pl", "pt", "ro", "ur", "zh", "cs", "dr", "el", "fa", "fr", "gu", "hi", "hu", "ku", "lv", "ne", "ps", "ru", "sk", "sq", "ta", "tl", "tr", "uk"];
 
 interface LanguageState {
   /** Current i18n locale */

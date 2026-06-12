@@ -10,6 +10,7 @@ import {
 } from "@/components/settings";
 import { useThemeStore } from "@/store/app/themeStore";
 import { useNotificationStore } from "@/store/app/notificationStore";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuthStore } from "@/store/auth";
 import { resolveAuthCase, isSDKAvailable, RC_ERROR } from "@/services/subscriptionService";
@@ -18,6 +19,7 @@ import type { ThemeMode } from "@/config/theme";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { HomeStackParamList } from "@/navigation/HomeStackNavigator";
+import { openStoreReviewPage } from "@/utils/store-review";
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -35,6 +37,13 @@ export function SettingsScreen() {
     setRemindersEnabled,
     setMarketingEnabled,
   } = useNotificationStore();
+
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
+  const setShowOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.setShowOriginalAndTranslation,
+  );
 
   useEffect(() => {
     loadPreferences();
@@ -101,7 +110,7 @@ export function SettingsScreen() {
     setIsRestoring(false);
 
     if (success) {
-      Alert.alert("✓", t("subscriptions.premiumActive"));
+      Alert.alert(t("common.success"), t("subscriptions.premiumActive"));
     } else {
       Alert.alert(t("subscriptions.noActivePurchases"));
     }
@@ -133,6 +142,16 @@ export function SettingsScreen() {
               isLast={index === appearanceOptions.length - 1}
             />
           ))}
+        </SettingSection>
+
+        {/* Content */}
+        <SettingSection title={t("settings.showOriginalAndTranslation")}>
+          <ToggleRow
+            label={t("settings.showOriginalAndTranslation")}
+            value={showOriginalAndTranslation}
+            onValueChange={setShowOriginalAndTranslation}
+            isLast
+          />
         </SettingSection>
 
         {/* Notifications */}
@@ -206,6 +225,27 @@ export function SettingsScreen() {
             ) : (
               <MaterialCommunityIcons name="chevron-right" size={20} color="#94A3B8" />
             )}
+          </TouchableOpacity>
+        </SettingSection>
+
+        {/* Rate Us */}
+        <SettingSection title={t("settings.rateUs")}>
+          <TouchableOpacity
+            onPress={openStoreReviewPage}
+            className="flex-row items-center justify-between rounded-xl bg-gray-50 px-4 py-3.5 dark:bg-slate-700/50"
+            activeOpacity={0.7}
+          >
+            <View className="flex-row items-center">
+              <MaterialCommunityIcons
+                name="star-outline"
+                size={20}
+                color={brandColors.primary}
+              />
+              <Text className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
+                {t("settings.rateUs")}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name="chevron-right" size={20} color="#94A3B8" />
           </TouchableOpacity>
         </SettingSection>
       </ScrollView>

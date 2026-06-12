@@ -1,4 +1,5 @@
 import { View, Text } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface ProgressBarProps {
   label: string;
@@ -27,6 +28,7 @@ export function ProgressBar({
   isRTL = false,
   isLocked = false,
 }: ProgressBarProps) {
+  const { t } = useTranslation();
   const clampedPercent = Math.min(100, Math.max(0, percent));
 
   return (
@@ -44,7 +46,7 @@ export function ProgressBar({
         />
       </View>
       <Text className={`w-12 text-xs font-semibold text-gray-300 dark:text-gray-400 ${isRTL ? "text-left" : "text-right"}`}>
-        {displayText ?? `${Math.round(clampedPercent)}%`}
+        {displayText ?? t("common.percentage", { value: Math.round(clampedPercent) })}
       </Text>
     </View>
   );

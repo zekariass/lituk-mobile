@@ -222,7 +222,7 @@
 
 
 import { useCallback, useEffect, useMemo } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { brandColors } from "@/config";
 import { useTranslation } from "react-i18next";
 import { useNavigation } from "@react-navigation/native";
@@ -242,6 +242,7 @@ import { useLicenceCategoryStore } from "@/store/licenceCategory/licenceCategory
 import { useHomeLanguages } from "@/hooks/useHomeLanguages";
 import { useLicenceCategories } from "@/hooks/useLicenceCategories";
 import { useContentDirection } from "@/hooks/useContentDirection";
+import { openStoreReviewPage } from "@/utils/store-review";
 
 import type { LanguageInfo } from "@/types";
 
@@ -512,6 +513,10 @@ export function HomeScreen() {
     handleFeaturePress("helpCenter");
   }, [handleFeaturePress]);
 
+  const openStudyGuide = useCallback(() => {
+    Linking.openURL("https://www.lifeintheuktestpractice.uk/am/guide");
+  }, []);
+
   return (
     <AppScreen edges={["top", "left", "right"]}>
       <ScrollView
@@ -541,14 +546,14 @@ export function HomeScreen() {
                 className="text-sm font-bold uppercase tracking-[2px] text-white/75"
                 style={{ textAlign: direction.textAlign }}
               >
-                Life in the UK
+                {t("home.heroLabel")}
               </Text>
 
               <Text
                 className="mt-3 text-3xl font-extrabold leading-9 text-white"
                 style={{ textAlign: direction.textAlign }}
               >
-                Prepare smarter for your citizenship test
+                {t("home.heroTitle")}
               </Text>
 
               {/* <Text
@@ -572,7 +577,7 @@ export function HomeScreen() {
           >
             <View className="flex-row items-center justify-between">
               <Text className="text-base font-extrabold text-gray-950">
-                Start practice
+                {t("home.startPractice")}
               </Text>
               <Text className="text-lg font-bold text-gray-950">→</Text>
             </View>
@@ -609,33 +614,41 @@ export function HomeScreen() {
 
         {/* Main Actions */}
         <View className="mt-7">
-          <Text
+          {/* <Text
             className="mb-3 text-lg font-extrabold text-gray-950 dark:text-white"
             style={{ textAlign: direction.textAlign }}
           >
-            Today’s practice plan
-          </Text>
+            {t("home.practicePlan")}
+          </Text> */}
 
           <QuickAction
             icon="📚"
-            title="Practise by topic"
-            subtitle="Study British values, history, government, and society"
+            title={t("home.practiseByTopic")}
+            subtitle={t("home.practiseByTopicSubtitle")}
             onPress={startPractice}
           />
 
           <QuickAction
             // dark
             icon="📝"
-            title="Take a mock test"
-            subtitle="Simulate the real Life in the UK test"
+            title={t("home.takeMockTest")}
+            subtitle={t("home.takeMockTestSubtitle")}
             onPress={startMockTest}
           />
 
           <QuickAction
-            icon="⭐"
-            title="Review flagged questions"
-            subtitle="Come back to questions you found difficult"
+            icon="🚩"
+            title={t("home.reviewFlagged")}
+            subtitle={t("home.reviewFlaggedSubtitle")}
             onPress={openFlagged}
+          />
+
+
+          <QuickAction
+            icon="📖"
+            title={t("home.studyGuide")}
+            subtitle={t("home.studyGuideSubtitle")}
+            onPress={openStudyGuide}
           />
 
           {/* <QuickAction
@@ -647,30 +660,37 @@ export function HomeScreen() {
 
           <QuickAction
             icon="👑"
-            title="Go premium"
-            subtitle="Unlock full access"
+            title={t("home.goPremium")}
+            subtitle={t("home.goPremiumSubtitle")}
             onPress={openPricing}
           />
 
           <QuickAction
             icon="⚙️"
-            title="Settings"
-            subtitle="Manage app preferences, subscriptions and purchases"
+            title={t("home.settings")}
+            subtitle={t("home.settingsSubtitle")}
             onPress={openSettings}
           />
 
           <QuickAction
             icon="ℹ️"
-            title="Information"
-            subtitle="FAQs, terms, privacy, ACKs, and contact"
+            title={t("home.info")}
+            subtitle={t("home.informationSubtitle")}
             onPress={openInfo}
           />
 
           <QuickAction
             icon="💬"
-            title="Help center"
-            subtitle="Get support and answers to common questions"
+            title={t("home.helpCenter")}
+            subtitle={t("home.helpCenterSubtitle")}
             onPress={openHelpCenter}
+          />
+
+          <QuickAction
+            icon="🌟"
+            title={t("home.rateUs")}
+            subtitle={t("home.rateUsSubtitle")}
+            onPress={openStoreReviewPage}
           />
         </View>
 

@@ -38,22 +38,39 @@
     "fetchError": "Waa lagu guuldareystay in la soo shubo gobollada. Fadlan isku day mar kale."
   },
   "home": {
-    "selectLanguage": "Dooro Luqadda",
-    "licenceCategories": "Qeybaha Lesinka",
-    "theoryPractice": "Tababarka & Imtixaanka Aragtida",
+    "heroLabel": "Nolosha UK (Life in the UK)",
+    "heroTitle": "U diyaargarow si ka caqli badan Imtixaanka Nolosha UK",
+    "startPractice": "Bilow tababarka",
+    "practicePlan": "Qorshaha tababarka ee maanta",
+    "selectLanguage": "Dooro Luuqadda",
+    "licenceCategories": "Qaybaha Sharciga Gawaarida",
+    "theoryPractice": "Tababarka Aragtida & Imtixaanka",
     "questionBank": "Su'aalaha Tababarka",
-    "mockTest": "Imtixaanka Tijaabada",
+    "practiseByTopic": "Ku celceli mowduuc ahaan",
+    "practiseByTopicSubtitle": "Baro qiyamka, taariikhda, dawladda, iyo bulshada Ingiriiska",
+    "mockTest": "Imtixaan Tijaabo ah",
+    "takeMockTest": "Qaado imtixaan tijaabo ah",
+    "takeMockTestSubtitle": "Metel imtixaanka saxda ah ee Nolosha UK",
     "trafficSigns": "Calaamadaha Wadooyinka",
-    "flaggedQuestions": "Su'aalaha Calaamadeysan",
+    "flaggedQuestions": "Su'aalaha la calaamadiyay",
+    "goPremium": "Ku biir Premium",
+    "goPremiumSubtitle": "Furo helitaanka buuxa",
     "pricing": "Qiimaha",
-    "profile": "Profile",
-    "settings": "Habaynta",
-    "helpCenter": "Xarunta Caawinta",
-    "info": "Xog",
-    "languagesError": "Waa lagu guuldareystay in luqadaha la soo shubo",
-    "categoriesError": "Waa lagu guuldareystay in qeybaha la soo shubo",
-    "categoriesEmpty": "Ma jiraan qeybo la heli karo",
-    "loginForCategories": "Gal si aad u aragto qeybaha lesinka"
+    "profile": "Xogta gaarka ah (Profile)",
+    "reviewFlagged": "Dib u eeg su'aalaha la calaamadiyay",
+    "reviewFlaggedSubtitle": "Kusoo laabo su'aalaha kugu adkaaday",
+    "settings": "Habaynta (Settings)",
+    "settingsSubtitle": "Maamul dookhyada rasmiga ah, is-qorista, iyo iibsiyada",
+    "helpCenter": "Xarunta Caawinaada",
+    "helpCenterSubtitle": "Heshay caawinaad iyo jawaabaha su'aalaha badanaa la isweydiiyo",
+    "info": "Macluumaad",
+    "informationSubtitle": "FAQs, shuruudaha, gaarka ahaanshaha, mahadcelinta, iyo xiriirka",
+    "studyGuide": "Buuga Barista",
+    "studyGuideSubtitle": "Akhriso buuga barista rasmiga ah ee Life in the UK",
+    "languagesError": "Waa ku guuldareystay in la soo raro luuqadaha",
+    "categoriesError": "Waa ku guuldareystay in la soo raro qaybaha",
+    "categoriesEmpty": "Ma jiraan qaybo la heli karo",
+    "loginForCategories": "Soo gal si aad u aragto qaybaha sharciga gawaarida"
   },
   "guest": {
     "preparingApp": "App-kaaga ayaa la diyaarinayaa...",
@@ -214,20 +231,24 @@
     "viewHistory": "Eeg taariikhda tababarka"
   },
   "question": {
+    "practiceSession": "Kalfadhiga tababarka",
+    "currentQuestion": "Su'aasha hadda",
     "previous": "Hore",
     "prev": "Hore",
     "next": "Xiga",
     "finish": "Dhammee",
     "restart": "Dib u bilow",
-    "explanation": "Faahfaahin",
+    "explanation": "Sharaxaad",
     "tips": "Talooyin",
     "tipNumber": "Talo {{number}}",
     "flag": "Calaamadee",
-    "flagged": "Waa Calaamadeysan",
-    "noQuestions": "Ma jiraan su'aalo loo heli karo qeybtan.",
-    "failedToSubmit": "Waa lagu guuldareystay in la diro jawaabta. Fadlan isku day mar kale.",
-    "failedToComplete": "Waa lagu guuldareystay in la dhammaystiro session-ka. Fadlan isku day mar kale.",
-    "failedToRestart": "Waa lagu guuldareystay dib u bilaabida session-ka. Fadlan isku day mar kale."
+    "flagged": "Calaamadaysan",
+    "noQuestions": "Ma jiraan su'aalo la heli karo qaybtan.",
+    "noQuestionsTitle": "Ma jiraan su'aalo la heli karo",
+    "loadingPractice": "Soo raraya tababarka...",
+    "failedToSubmit": "Waa la gudbin waayay jawaabta. Fadlan isku day markale.",
+    "failedToComplete": "Waa la dhamaystiri waayay kalfadhiga. Fadlan isku day markale.",
+    "failedToRestart": "Dib baa loo bilaabi waayay kalfadhiga. Fadlan isku day markale."
   },
   "history": {
     "title": "Taariikhda Tababarka",
@@ -275,7 +296,11 @@
       "categoryWarning": "Fadlan marka hore dooro qeyb lesin.",
       "subscriptionRequired": "Rukumo firfircoon ayaa loo baahan yahay si loo galo Imtixaanada Tijaabada.",
       "upgradeNow": "Hadda Casriye",
-      "freeTestsExhausted": "Waxaad isticmaashay dhammaan imtixaanada tijaabada bilaashka ah. Isdiiwaangeli si aad u sii wado tababarka."
+      "freeTestsExhausted": "Waxaad isticmaashay dhammaan imtixaanada tijaabada bilaashka ah. Isdiiwaangeli si aad u sii wado tababarka.",
+      "readyLabel": "Diyaar u bilaabidda",
+      "freeAccessLabel": "Helitaanka bilaasha",
+      "premiumIncluded": "Waxaa ku jira imtixaanno isku day ah",
+      "freeTestsRemaining": "{{count}} imtixaanno bilaasha ah oo hadhay"
     },
     "screen": {
       "title": "Imtixaanka Tijaabada",
@@ -368,7 +393,8 @@
       "push": "Ogeysiisyada Push",
       "reminders": "Xusuusinta",
       "marketing": "Suuqgeynta"
-    }
+    },
+    "showOriginalAndTranslation": "Show original and translation"
   },
   "trafficSigns": {
     "categories": {
@@ -658,6 +684,6 @@
     "noManagementURL": "Rukumadaaga waxaa maamula dhan wadaha appkan.",
     "manageError": "Waa la furi waayay maamulka rukumada. Fadlan isku day mar kale.",
     "withTranslation": "Helitaanka Tarjumaadda",
-  "withoutTranslation": "Helitaan Aasaasi ah - Tarjumaad La'aan"
+    "withoutTranslation": "Helitaan Aasaasi ah - Tarjumaad La'aan"
   }
 }

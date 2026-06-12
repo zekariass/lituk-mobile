@@ -4,15 +4,15 @@
 
 ## Promotional Text (170 characters max)
 
-Prepare for your driving theory exam with practice questions, mock tests, traffic signs, and multiple languages including Amharic, Tigrinya, Somali, Arabic, and more.
+Prepare for your Life in the UK test with practice questions, mock tests, traffic signs, and multiple languages including Amharic, Tigrinya, Somali, Arabic, and more.
 
 ---
 
 ## Description (4000 characters max)
-Life In The UK Test Practice helps you prepare for your driving license theory exam with confidence. Whether you are learning for the first time or refreshing your knowledge, the app gives you practice questions, mock tests, traffic signs, explanations, and multilingual study tools in one simple place.
+Life In The UK Test Practice helps you prepare for your Life in the UK test with confidence. Whether you are learning for the first time or refreshing your knowledge, the app gives you practice questions, mock tests, traffic signs, explanations, and multilingual study tools in one simple place.
 
 QUESTION BANK
-Practice with 800+ driving exam questions organized by category. Study at your own pace, review detailed explanations, and identify the areas where you need more practice.
+Practice with 800+ test questions organized by category. Study at your own pace, review detailed explanations, and identify the areas where you need more practice.
 
 MOCK TESTS
 Take timed mock tests designed to simulate the real exam experience. Get instant results, review your mistakes, and track your readiness before exam day.
@@ -46,11 +46,11 @@ KEY FEATURES
 
 Life In The UK Test Practice is built for clarity, speed, and accessibility, helping you spend less time navigating and more time learning.
 
-Download Life In The UK Test Practice today and start preparing for your driving license exam.
+Download Life In The UK Test Practice today and start preparing for your Life in the UK test.
 
 Terms of Use: https://lifeintheuktestpractice.com/terms
 Privacy Policy: https://lifeintheuktestpractice.com/privacy
 
 ## Keywords (100 characters max)
 
-UK,DVSA,theory,licence,exam,mock,test,traffic,signs,questions,Amharic,Tigrinya,Arabic,Somali
+UK,Life in the UK,test,exam,mock,practice,traffic,signs,questions,Amharic,Tigrinya,Arabic,Somali

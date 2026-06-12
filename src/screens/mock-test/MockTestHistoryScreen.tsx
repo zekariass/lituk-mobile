@@ -45,12 +45,17 @@ const formatTime = (iso: string): string => {
   }
 };
 
-const formatDuration = (seconds: number | undefined): string => {
-  if (!seconds) return "–";
+const formatDuration = (
+  seconds: number | undefined,
+  t: (key: string, options?: Record<string, unknown>) => string,
+): string => {
+  if (!seconds) return t("common.notAvailable");
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
-  if (m === 0) return `${s}s`;
-  return s > 0 ? `${m}m ${s}s` : `${m}m`;
+  if (m === 0) return `${s}${t("mockTest.common.sec")}`;
+  return s > 0
+    ? `${m}${t("mockTest.common.minShort")} ${s}${t("mockTest.common.sec")}`
+    : `${m}${t("mockTest.common.minShort")}`;
 };
 
 export function MockTestHistoryScreen() {
@@ -266,19 +271,24 @@ export function MockTestHistoryScreen() {
                 >
                   <MiniStat
                     label={t("mockTest.history.score")}
-                    value={`${test.score}/${test.totalQuestions}`}
+                    value={t("common.progressCount", {
+                      completed: test.score,
+                      total: test.totalQuestions,
+                    })}
                     isDark={isDark}
                   />
                   <MiniStat
                     label={t("mockTest.history.accuracy")}
-                    value={`${Math.round(
-                      (test.score / Math.max(test.totalQuestions, 1)) * 100,
-                    )}%`}
+                    value={t("common.percentage", {
+                      value: Math.round(
+                        (test.score / Math.max(test.totalQuestions, 1)) * 100,
+                      ),
+                    })}
                     isDark={isDark}
                   />
                   <MiniStat
                     label={t("mockTest.history.time")}
-                    value={formatDuration(timeTaken)}
+                    value={formatDuration(timeTaken, t)}
                     isDark={isDark}
                   />
                 </View>
@@ -338,7 +348,7 @@ export function MockTestHistoryScreen() {
               </TouchableOpacity>
 
               <Text className="text-sm text-gray-500 dark:text-gray-400">
-                {page + 1} / {totalPages}
+                {t("common.counter", { current: page + 1, total: totalPages })}
               </Text>
 
               <TouchableOpacity

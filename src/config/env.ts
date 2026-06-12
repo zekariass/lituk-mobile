@@ -26,4 +26,8 @@ export const ENV = {
 
   // ── Sentry ───────────────────────────────────────────────────────
   SENTRY_DSN: process.env.EXPO_PUBLIC_SENTRY_DSN ?? "",
+
+  // ── Store Review ─────────────────────────────────────────────────
+  IOS_APP_ID: process.env.EXPO_PUBLIC_IOS_APP_ID ?? "",
+  ANDROID_PACKAGE_NAME: process.env.EXPO_PUBLIC_ANDROID_PACKAGE_NAME ?? "",
 } as const;

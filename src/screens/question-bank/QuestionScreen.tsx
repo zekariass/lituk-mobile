@@ -643,6 +643,7 @@ function PracticeHeader({
   onRestart,
   isRestartDisabled,
 }: PracticeHeaderProps) {
+  const { t } = useTranslation();
   const questionNumber = totalQuestions > 0 ? currentIndex + 1 : 0;
 
   return (
@@ -663,25 +664,25 @@ function PracticeHeader({
       <View className="flex-row items-center justify-between">
         <HeaderAction
           icon={isRTL ? "chevron-right" : "chevron-left"}
-          label="Back"
+          label={t("common.back")}
           onPress={onBack}
         />
 
         <View className="mx-3 flex-1 items-center">
           <Text className="text-xs font-bold uppercase tracking-[2px] text-white/80">
-            Life in the UK
+            {t("home.heroLabel")}
           </Text>
           <Text
             className="mt-1 text-center text-lg font-extrabold text-white"
             numberOfLines={1}
           >
-            {title || "Practice session"}
+            {title || t("question.practiceSession")}
           </Text>
         </View>
 
         <HeaderAction
           icon="restart"
-          label="Restart"
+          label={t("question.restart")}
           onPress={onRestart}
           disabled={isRestartDisabled}
         />
@@ -691,7 +692,7 @@ function PracticeHeader({
         <View className="flex-row items-end justify-between">
           <View>
             <Text className="text-xs font-semibold uppercase tracking-wide text-white/80">
-              Current question
+              {t("question.currentQuestion")}
             </Text>
             {/* <Text className="mt-1 text-3xl font-extrabold text-white">
               {questionNumber}
@@ -1182,7 +1183,7 @@ export function QuestionScreen() {
               </View>
 
               <Text className="mt-5 text-center text-lg font-extrabold text-gray-950 dark:text-white">
-                No questions available
+                {t("question.noQuestionsTitle")}
               </Text>
 
               <Text className="mt-2 text-center text-sm leading-6 text-gray-500 dark:text-gray-400">
@@ -1238,7 +1239,7 @@ export function QuestionScreen() {
           <View className="rounded-3xl bg-white p-5 dark:bg-gray-900">
             <ActivityIndicator size="large" color={brandColors.primary} />
             <Text className="mt-3 text-sm font-semibold text-gray-600 dark:text-gray-300">
-              Loading practice...
+              {t("question.loadingPractice")}
             </Text>
           </View>
         </View>

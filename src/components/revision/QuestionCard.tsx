@@ -2,7 +2,8 @@ import { useState, useCallback } from "react";
 import { View, Text, Image, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useTranslation } from "react-i18next";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { getLocalizedText, sortAssets } from "@/utils/content-utils";
+import { getLocalizedText, getBilingualText, sortAssets } from "@/utils/content-utils";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { getAssetUrl } from "@/utils/asset-url";
 import { flagQuestion, unflagQuestion } from "@/api/revision";
 import { OptionList } from "./OptionList";
@@ -70,11 +71,22 @@ export function QuestionCard({
   const isRTL = contentDirection === "rtl";
   const [isFlagging, setIsFlagging] = useState(false);
 
-  const questionText = getLocalizedText(
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
+
+  const translatedQuestionText = getLocalizedText(
     question.text,
     question.translations,
     contentLanguage,
     ["question", "text", "body"],
+  );
+
+  const { primary: questionPrimary, secondary: questionSecondary } = getBilingualText(
+    question.text,
+    translatedQuestionText,
+    contentLanguage,
+    showOriginalAndTranslation,
   );
 
   const assets = sortAssets(question.assets);
@@ -121,8 +133,19 @@ export function QuestionCard({
           writingDirection: contentDirection,
         }}
       >
-        {questionText}
+        {questionPrimary}
       </Text>
+      {questionSecondary && (
+        <Text
+          className="mb-1 text-sm italic text-gray-500 dark:text-gray-400"
+          style={{
+            textAlign: isRTL ? "right" : "left",
+            writingDirection: contentDirection,
+          }}
+        >
+          {questionSecondary}
+        </Text>
+      )}
 
       {/* Options */}
       <OptionList

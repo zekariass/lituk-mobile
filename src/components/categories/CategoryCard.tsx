@@ -199,7 +199,10 @@ export function CategoryCard({
           label={t("categories.progressBar")}
           percent={progress}
           color={isLocked ? "#94A3B8" : getProgressColor(progress)}
-          displayText={`${attemptedQuestions}/${totalQuestions}`}
+          displayText={t("common.progressCount", {
+            completed: attemptedQuestions,
+            total: totalQuestions,
+          })}
           textAlign={direction.textAlign}
           isRTL={direction.isRTL}
           isLocked={isLocked}

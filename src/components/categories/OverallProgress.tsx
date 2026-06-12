@@ -60,7 +60,7 @@ export function OverallProgress({ categories, direction }: OverallProgressProps)
             className="text-lg font-bold"
             style={{ color: brandColors.primary }}
           >
-            {overallPercent}%
+            {t("common.percentage", { value: overallPercent })}
           </Text>
         </View>
 

@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, Image, useWindowDimensions } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { getLocalizedText } from "@/utils/content-utils";
+import { getLocalizedText, getBilingualText } from "@/utils/content-utils";
+import { useShowOriginalAndTranslationStore } from "@/store/app";
 import { getAssetUrl } from "@/utils/asset-url";
 import type { QuestionOption } from "@/types/revision";
 
@@ -19,7 +20,8 @@ type OptionVisualState =
   | "selected"
   | "correct"
   | "incorrect"
-  | "revealCorrect";
+  | "revealCorrect"
+  | "dimmed";
 
 function getOptionState(
   option: QuestionOption,
@@ -36,7 +38,7 @@ function getOptionState(
     if (isSelected && isCorrect) return "correct";
     if (isSelected && !isCorrect) return "incorrect";
     if (!isSelected && isCorrect) return "revealCorrect";
-    return isSelected ? "selected" : "default";
+    return isSelected ? "selected" : "dimmed";
   }
 
   return isSelected ? "selected" : "default";
@@ -86,6 +88,13 @@ const stateStyleMap: Record<OptionVisualState, OptionStyle> = {
     icon: "check-circle-outline",
     iconColor: "#22C55E",
   },
+  dimmed: {
+    borderColor: "#F3F4F6",
+    backgroundColor: "#F9FAFB",
+    textColor: "#D1D5DB",
+    icon: null,
+    iconColor: "",
+  },
 };
 
 export function OptionList({
@@ -100,6 +109,10 @@ export function OptionList({
   const isRTL = contentDirection === "rtl";
   const { width: screenWidth } = useWindowDimensions();
   const fontScale = screenWidth >= 768 ? 1.3 : 1;
+
+  const showOriginalAndTranslation = useShowOriginalAndTranslationStore(
+    (s) => s.showOriginalAndTranslation,
+  );
 
   const hasAssets = options.some((o) => o.asset?.url);
 
@@ -125,11 +138,17 @@ export function OptionList({
               const optionLabel = String.fromCharCode(65 + globalIndex);
               const state = getOptionState(option, selectedOptionIds, correctOptionIds, answerLocked);
               const styles = stateStyleMap[state];
-              const optionText = getLocalizedText(
+              const translatedOptionText = getLocalizedText(
                 option.text,
                 option.translations,
                 contentLanguage,
                 ["text", "body", "label"],
+              );
+              const { primary: optionPrimary, secondary: optionSecondary } = getBilingualText(
+                option.text,
+                translatedOptionText,
+                contentLanguage,
+                showOriginalAndTranslation,
               );
               const imageUri = option.asset?.url ? getAssetUrl(option.asset.url) : null;
 
@@ -185,21 +204,39 @@ export function OptionList({
                     >
                       {optionLabel}.
                     </Text>
-                    {optionText ? (
-                      <Text
-                        numberOfLines={2}
-                        style={{
-                          flex: 1,
-                          fontSize: Math.round(12 * fontScale),
-                          fontWeight: "500",
-                          color: styles.textColor,
-                          textAlign: isRTL ? "right" : "left",
-                          writingDirection: contentDirection,
-                        }}
-                      >
-                        {optionText}
-                      </Text>
-                    ) : null}
+                    <View style={{ flex: 1, flexDirection: "column" }}>
+                      {optionPrimary ? (
+                        <Text
+                          numberOfLines={2}
+                          style={{
+                            fontSize: Math.round(12 * fontScale),
+                            fontWeight: "500",
+                            color: styles.textColor,
+                            textAlign: isRTL ? "right" : "left",
+                            writingDirection: contentDirection,
+                          }}
+                        >
+                          {optionPrimary}
+                        </Text>
+                      ) : null}
+                      {optionSecondary ? (
+                        <Text
+                          numberOfLines={2}
+                          style={{
+                            fontSize: Math.round(11 * fontScale),
+                            fontWeight: "500",
+                            color: styles.textColor,
+                            textAlign: isRTL ? "right" : "left",
+                            writingDirection: contentDirection,
+                            fontStyle: "italic",
+                            opacity: 0.75,
+                            marginTop: 2,
+                          }}
+                        >
+                          {optionSecondary}
+                        </Text>
+                      ) : null}
+                    </View>
                   </View>
                 </TouchableOpacity>
               );
@@ -216,11 +253,17 @@ export function OptionList({
         const optionLabel = String.fromCharCode(65 + index);
         const state = getOptionState(option, selectedOptionIds, correctOptionIds, answerLocked);
         const styles = stateStyleMap[state];
-        const optionText = getLocalizedText(
+        const translatedOptionText = getLocalizedText(
           option.text,
           option.translations,
           contentLanguage,
           ["text", "body", "label"],
+        );
+        const { primary: optionPrimary, secondary: optionSecondary } = getBilingualText(
+          option.text,
+          translatedOptionText,
+          contentLanguage,
+          showOriginalAndTranslation,
         );
 
         return (
@@ -264,18 +307,35 @@ export function OptionList({
               >
                 {optionLabel}.
               </Text>
-              <Text
-                style={{
-                  flex: 1,
-                  fontSize: Math.round(16 * fontScale),
-                  fontWeight: "500",
-                  color: styles.textColor,
-                  textAlign: isRTL ? "right" : "left",
-                  writingDirection: contentDirection,
-                }}
-              >
-                {optionText}
-              </Text>
+              <View style={{ flex: 1, flexDirection: "column" }}>
+                <Text
+                  style={{
+                    fontSize: Math.round(16 * fontScale),
+                    fontWeight: "500",
+                    color: styles.textColor,
+                    textAlign: isRTL ? "right" : "left",
+                    writingDirection: contentDirection,
+                  }}
+                >
+                  {optionPrimary}
+                </Text>
+                {optionSecondary && (
+                  <Text
+                    style={{
+                      fontSize: Math.round(14 * fontScale),
+                      fontWeight: "500",
+                      color: styles.textColor,
+                      textAlign: isRTL ? "right" : "left",
+                      writingDirection: contentDirection,
+                      fontStyle: "italic",
+                      opacity: 0.75,
+                      marginTop: 2,
+                    }}
+                  >
+                    {optionSecondary}
+                  </Text>
+                )}
+              </View>
             </View>
           </TouchableOpacity>
         );
