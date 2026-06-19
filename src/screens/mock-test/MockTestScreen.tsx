@@ -847,6 +847,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { useResolvedTheme } from "@/hooks/useResolvedTheme";
 import { useContentDirection } from "@/hooks/useContentDirection";
 import { useHomeLanguages } from "@/hooks/useHomeLanguages";
+import { useTabletScale } from "@/hooks/useTabletScale";
 
 import { useLanguageStore } from "@/store/language";
 import { useMockTestStore } from "@/store/mock-test";
@@ -920,6 +921,7 @@ function TestHeader({
   direction,
   onSubmitPress,
 }: TestHeaderProps) {
+  const { scaledFontSize } = useTabletScale();
   return (
     <View
       className="overflow-hidden rounded-b-[0px] px-5 pb-2 pt-3"
@@ -951,6 +953,7 @@ function TestHeader({
           <Text
             className="text-xl font-bold uppercase tracking-[2px] text-white/80"
             style={{
+              fontSize: scaledFontSize(20),
               textAlign: direction.textAlign,
               writingDirection: direction.writingDirection,
             }}
@@ -974,7 +977,10 @@ function TestHeader({
           onPress={onSubmitPress}
           className="h-12 min-w-12 items-center justify-center rounded-2xl bg-white px-3"
         >
-          <Text className="text-xs font-extrabold text-brand-primary">
+          <Text
+            className="text-xs font-extrabold text-brand-primary"
+            style={{ fontSize: scaledFontSize(12) }}
+          >
             {answeredCount}/{totalQuestions}
           </Text>
         </Pressable>
@@ -988,19 +994,30 @@ function TestHeader({
           <View>
             <Text
               className="text-xs font-bold uppercase tracking-wide text-white/70"
-              style={{ textAlign: direction.textAlign }}
+              style={{ fontSize: scaledFontSize(12), textAlign: direction.textAlign }}
             >
               Question
             </Text>
 
-            <Text className="mt-1 text-3xl font-extrabold text-white">
+            <Text
+              className="mt-1 text-3xl font-extrabold text-white"
+              style={{ fontSize: scaledFontSize(30) }}
+            >
               {questionNumber}
-              <Text className="text-lg text-white/65"> / {totalQuestions}</Text>
+              <Text
+                className="text-lg text-white/65"
+                style={{ fontSize: scaledFontSize(18) }}
+              >
+                {" "}/ {totalQuestions}
+              </Text>
             </Text>
           </View>
 
           <View className="items-end">
-            <Text className="text-xs font-bold uppercase tracking-wide text-white/70">
+            <Text
+              className="text-xs font-bold uppercase tracking-wide text-white/70"
+              style={{ fontSize: scaledFontSize(12) }}
+            >
               Time left
             </Text>
 
@@ -1011,7 +1028,7 @@ function TestHeader({
             >
               <Text
                 className="text-xl font-extrabold text-white"
-                style={{ direction: "ltr" }}
+                style={{ fontSize: scaledFontSize(20), direction: "ltr" }}
               >
                 {formatTime(timeRemaining)}
               </Text>
@@ -1130,6 +1147,7 @@ function OptionCard({
   onPress,
   disabled,
 }: OptionCardProps) {
+  const { scaledFontSize } = useTabletScale();
   const styles = optionCardStyles[state];
   return (
     <TouchableOpacity
@@ -1160,6 +1178,7 @@ function OptionCard({
         >
           <Text
             className={`text-sm font-extrabold ${styles.labelTextClass}`}
+            style={{ fontSize: scaledFontSize(14) }}
           >
             {label}
           </Text>
@@ -1185,6 +1204,7 @@ function OptionCard({
             <Text
               className={`text-base leading-6 ${styles.textClass}`}
               style={{
+                fontSize: scaledFontSize(16),
                 textAlign: direction.textAlign,
                 writingDirection: direction.writingDirection,
               }}
@@ -1195,6 +1215,7 @@ function OptionCard({
               <Text
                 className={`mt-1 text-sm leading-5 italic opacity-75 ${styles.textClass}`}
                 style={{
+                  fontSize: scaledFontSize(14),
                   textAlign: direction.textAlign,
                   writingDirection: direction.writingDirection,
                 }}
@@ -1227,6 +1248,7 @@ export function MockTestScreen() {
   const route = useRoute<MockTestRoute>();
   const { colors, isDark } = useResolvedTheme();
   const direction = useContentDirection();
+  const { scaledFontSize } = useTabletScale();
 
   const { languages } = useHomeLanguages();
   const selectedLanguageId = useLanguageStore((s) => s.selectedLanguageId);
@@ -1509,7 +1531,10 @@ export function MockTestScreen() {
           <View className="rounded-[32px] bg-white p-6 dark:bg-gray-900">
             <ActivityIndicator size="large" color={brandColors.primary} />
 
-            <Text className="mt-4 text-center text-base font-semibold text-gray-500 dark:text-gray-400">
+            <Text
+              className="mt-4 text-center text-base font-semibold text-gray-500 dark:text-gray-400"
+              style={{ fontSize: scaledFontSize(16) }}
+            >
               {t("mockTest.common.loading")}
             </Text>
           </View>
@@ -1532,7 +1557,10 @@ export function MockTestScreen() {
                 />
               </View>
 
-              <Text className="mt-5 text-center text-base leading-6 text-gray-500 dark:text-gray-400">
+              <Text
+                className="mt-5 text-center text-base leading-6 text-gray-500 dark:text-gray-400"
+                style={{ fontSize: scaledFontSize(16) }}
+              >
                 {error ?? t("mockTest.screen.loadError")}
               </Text>
 
@@ -1541,7 +1569,10 @@ export function MockTestScreen() {
                 className="mt-5 rounded-2xl bg-brand-primary px-6 py-3"
                 activeOpacity={0.85}
               >
-                <Text className="font-extrabold text-white">
+                <Text
+                  className="font-extrabold text-white"
+                  style={{ fontSize: scaledFontSize(16) }}
+                >
                   {t("mockTest.result.back")}
                 </Text>
               </TouchableOpacity>
@@ -1583,11 +1614,17 @@ export function MockTestScreen() {
           <View className="rounded-[32px] bg-white p-6 dark:bg-gray-900">
             <ActivityIndicator size="large" color={brandColors.primary} />
 
-            <Text className="mt-4 text-center text-lg font-extrabold text-gray-900 dark:text-white">
+            <Text
+              className="mt-4 text-center text-lg font-extrabold text-gray-900 dark:text-white"
+              style={{ fontSize: scaledFontSize(18) }}
+            >
               {t("mockTest.screen.submitting")}
             </Text>
 
-            <Text className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400">
+            <Text
+              className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400"
+              style={{ fontSize: scaledFontSize(14) }}
+            >
               {t("mockTest.screen.submittingMessage")}
             </Text>
           </View>
@@ -1615,7 +1652,10 @@ export function MockTestScreen() {
                 color="#FFF"
               />
 
-              <Text className="mx-2 flex-1 text-sm font-semibold text-white">
+              <Text
+                className="mx-2 flex-1 text-sm font-semibold text-white"
+                style={{ fontSize: scaledFontSize(14) }}
+              >
                 {error}
               </Text>
 
@@ -1636,11 +1676,17 @@ export function MockTestScreen() {
                   />
                 </View>
 
-                <Text className="mt-5 text-center text-2xl font-extrabold text-gray-950 dark:text-white">
+                <Text
+                  className="mt-5 text-center text-2xl font-extrabold text-gray-950 dark:text-white"
+                  style={{ fontSize: scaledFontSize(24) }}
+                >
                   {t("mockTest.screen.timeUp")}
                 </Text>
 
-                <Text className="mt-2 text-center text-base leading-6 text-gray-500 dark:text-gray-400">
+                <Text
+                  className="mt-2 text-center text-base leading-6 text-gray-500 dark:text-gray-400"
+                  style={{ fontSize: scaledFontSize(16) }}
+                >
                   {t("mockTest.screen.timeUpMessage")}
                 </Text>
 
@@ -1667,11 +1713,17 @@ export function MockTestScreen() {
                 </View>
               </View>
 
-              <Text className="mt-5 text-center text-xl font-extrabold text-gray-950 dark:text-white">
+              <Text
+                className="mt-5 text-center text-xl font-extrabold text-gray-950 dark:text-white"
+                style={{ fontSize: scaledFontSize(20) }}
+              >
                 {t("mockTest.screen.submitConfirmTitle")}
               </Text>
 
-              <Text className="mt-2 text-center text-base leading-6 text-gray-600 dark:text-gray-400">
+              <Text
+                className="mt-2 text-center text-base leading-6 text-gray-600 dark:text-gray-400"
+                style={{ fontSize: scaledFontSize(16) }}
+              >
                 {t("mockTest.screen.submitConfirmMessage", {
                   answered: answeredCount,
                   total: totalQuestions,
@@ -1686,11 +1738,17 @@ export function MockTestScreen() {
               </View>
 
               <View className="mt-3 flex-row justify-between">
-                <Text className="text-xs font-bold text-green-600 dark:text-green-400">
+                <Text
+                  className="text-xs font-bold text-green-600 dark:text-green-400"
+                  style={{ fontSize: scaledFontSize(12) }}
+                >
                   {answeredCount} {t("mockTest.screen.answered")}
                 </Text>
 
-                <Text className="text-xs font-bold text-gray-500 dark:text-gray-400">
+                <Text
+                  className="text-xs font-bold text-gray-500 dark:text-gray-400"
+                  style={{ fontSize: scaledFontSize(12) }}
+                >
                   {unansweredCount} {t("mockTest.screen.remaining")}
                 </Text>
               </View>
@@ -1707,7 +1765,10 @@ export function MockTestScreen() {
                       color="#F59E0B"
                     />
 
-                    <Text className="mx-2 flex-1 text-sm font-semibold leading-5 text-amber-700 dark:text-amber-400">
+                    <Text
+                      className="mx-2 flex-1 text-sm font-semibold leading-5 text-amber-700 dark:text-amber-400"
+                      style={{ fontSize: scaledFontSize(14) }}
+                    >
                       {t("mockTest.screen.unansweredWarning", {
                         count: unansweredCount,
                       })}
@@ -1722,7 +1783,10 @@ export function MockTestScreen() {
                   className="rounded-2xl bg-gray-100 py-4 dark:bg-gray-800"
                   activeOpacity={0.85}
                 >
-                  <Text className="text-center font-extrabold text-gray-900 dark:text-white">
+                  <Text
+                    className="text-center font-extrabold text-gray-900 dark:text-white"
+                    style={{ fontSize: scaledFontSize(16) }}
+                  >
                     {t("mockTest.screen.continueTest")}
                   </Text>
                 </TouchableOpacity>
@@ -1745,7 +1809,10 @@ export function MockTestScreen() {
                       />
                     )}
 
-                    <Text className="font-extrabold text-white">
+                    <Text
+                      className="font-extrabold text-white"
+                      style={{ fontSize: scaledFontSize(16) }}
+                    >
                       {t("mockTest.screen.submitNow")}
                     </Text>
                   </View>
@@ -1801,7 +1868,7 @@ export function MockTestScreen() {
 
         <ScrollView
           className="flex-1"
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 18 }}
+          contentContainerStyle={{ paddingHorizontal: 3, paddingBottom: 18 }}
           showsVerticalScrollIndicator={false}
           style={{ direction: direction.isRTL ? "rtl" : "ltr" }}
         >
@@ -1819,7 +1886,10 @@ export function MockTestScreen() {
               style={{ flexDirection: direction.rowDirection }}
             >
               <View className="rounded-full bg-brand-primary/10 px-3 py-1.5">
-                <Text className="text-xs font-extrabold text-brand-primary">
+                <Text
+                  className="text-xs font-extrabold text-brand-primary"
+                  style={{ fontSize: scaledFontSize(12) }}
+                >
                   {t("mockTest.screen.question", {
                     number: testState.currentQuestionIndex + 1,
                   })}
@@ -1839,6 +1909,7 @@ export function MockTestScreen() {
                       ? "text-green-600 dark:text-green-400"
                       : "text-gray-500 dark:text-gray-400"
                   }`}
+                  style={{ fontSize: scaledFontSize(12) }}
                 >
                   {hasSelectedForCurrent
                     ? t("mockTest.screen.answered")
@@ -1850,6 +1921,7 @@ export function MockTestScreen() {
             <Text
               className="text-xl font-extrabold leading-8 text-gray-950 dark:text-white"
               style={{
+                fontSize: scaledFontSize(20),
                 textAlign: direction.textAlign,
                 writingDirection: direction.writingDirection,
               }}
@@ -1860,6 +1932,7 @@ export function MockTestScreen() {
               <Text
                 className="mt-1 text-sm italic leading-6 text-gray-500 dark:text-gray-400"
                 style={{
+                  fontSize: scaledFontSize(14),
                   textAlign: direction.textAlign,
                   writingDirection: direction.writingDirection,
                 }}
@@ -1963,7 +2036,7 @@ export function MockTestScreen() {
                 >
                   <Text
                     style={{
-                      fontSize: 12,
+                      fontSize: scaledFontSize(12),
                       fontWeight: "800",
                       color: textColor,
                     }}
@@ -2009,6 +2082,7 @@ export function MockTestScreen() {
                       ? "text-gray-400"
                       : "text-brand-primary"
                   }`}
+                  style={{ fontSize: scaledFontSize(14) }}
                 >
                   {t("mockTest.screen.previous")}
                 </Text>
@@ -2020,7 +2094,10 @@ export function MockTestScreen() {
               className="flex-1 rounded-2xl bg-brand-primary px-4 py-3"
               activeOpacity={0.85}
             >
-              <Text className="text-center text-sm font-extrabold text-white">
+              <Text
+                className="text-center text-sm font-extrabold text-white"
+                style={{ fontSize: scaledFontSize(14) }}
+              >
                 {t("mockTest.screen.submitCount", {
                   answered: answeredCount,
                   total: totalQuestions,
@@ -2048,6 +2125,7 @@ export function MockTestScreen() {
                       ? "text-gray-400"
                       : "text-brand-primary"
                   }`}
+                  style={{ fontSize: scaledFontSize(14) }}
                 >
                   {isLastQuestion
                     ? t("mockTest.screen.submit")

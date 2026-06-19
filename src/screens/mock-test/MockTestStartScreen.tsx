@@ -826,7 +826,7 @@ export function MockTestStartScreen() {
 
         <ScrollView
           className="flex-1"
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+          contentContainerStyle={{ paddingHorizontal: 5, paddingBottom: 32 }}
           showsVerticalScrollIndicator={false}
           style={{ direction: direction.isRTL ? "rtl" : "ltr" }}
         >
